@@ -1,0 +1,13 @@
+<svg id="아이콘2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="30" height="30" viewBox="0 0 30 30">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="사각형_19" data-name="사각형 19" width="23.891" height="25.68" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <rect id="사각형_18" data-name="사각형 18" width="30" height="30" fill="none"/>
+  <g id="그룹_11" data-name="그룹 11" transform="translate(3 2)">
+    <g id="그룹_10" data-name="그룹 10" transform="translate(0 0)" clip-path="url(#clip-path)">
+      <path id="패스_19" data-name="패스 19" d="M22.185,2.028H17.918V.845A.8.8,0,0,0,17.065,0h-.341a.8.8,0,0,0-.853.845V2.028H8.02V.845A.8.8,0,0,0,7.167,0H6.826a.8.8,0,0,0-.853.845V2.028H1.706A1.6,1.6,0,0,0,0,3.717V23.991A1.6,1.6,0,0,0,1.706,25.68H22.185a1.6,1.6,0,0,0,1.706-1.689V3.717a1.6,1.6,0,0,0-1.706-1.689m-.342,21.626H2.047V6.252h19.8ZM10.068,19.767H6.826V9.63H9.9l3.925,5.407V9.63h3.242V19.767H13.993l-3.925-5.406Z" transform="translate(0 0)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

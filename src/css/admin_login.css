@@ -1,0 +1,5 @@
+/* 관리자 로그인 페이지 (admin/login.php) : 입력창 모양은 style.css 의 .admin-* 사용 */
+html, body {background: #fff;}
+.login-wrap {display: flex;align-items: center;justify-content: center;min-height: 100vh;padding: 20px;box-sizing: border-box;}
+.login-wrap .admin-box, .login-wrap .admin-input {box-sizing: border-box;}
+.login-error {margin: 20px 0 0;font-size: 16px;line-height: 24px;color: #d32f2f;}

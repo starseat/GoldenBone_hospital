@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="그룹_765" data-name="그룹 765" transform="translate(-419 712)">
+    <rect id="사각형_299" data-name="사각형 299" width="24" height="24" transform="translate(419 -712)" fill="none"/>
+    <g id="그룹_763" data-name="그룹 763" transform="translate(6 -11.188)">
+      <g id="타원_21" data-name="타원 21" transform="translate(417 -697)" fill="none" stroke="#000" stroke-width="2">
+        <circle cx="7" cy="7" r="7" stroke="none"/>
+        <circle cx="7" cy="7" r="6" fill="none"/>
+      </g>
+      <path id="패스_454" data-name="패스 454" d="M434.188-705.875l4.25,4.25" transform="translate(-5.719 21)" fill="none" stroke="#000" stroke-linecap="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

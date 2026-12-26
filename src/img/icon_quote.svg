@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="110.218" height="100.835" viewBox="0 0 110.218 100.835">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="사각형_217" data-name="사각형 217" width="110.218" height="100.835" fill="#00325d"/>
+    </clipPath>
+  </defs>
+  <g id="그룹_388" data-name="그룹 388" transform="translate(110.218 100.835) rotate(180)">
+    <g id="그룹_387" data-name="그룹 387" transform="translate(0 0)" clip-path="url(#clip-path)">
+      <path id="패스_295" data-name="패스 295" d="M47.761,23.678q-21.233,4.9-22.453,29.39H46.125v47.767H0V57.56Q0,36.344,12.854,20.617,25.713,4.908,47.761,0Zm62.456,0q-21.233,4.9-22.453,29.39h20.823v47.767H62.456V57.56q0-21.216,12.654-36.942Q87.759,4.908,110.218,0Z" transform="translate(0 0.001)" fill="#00325d"/>
+    </g>
+  </g>
+</svg>

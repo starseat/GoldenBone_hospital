@@ -1,0 +1,10 @@
+<svg id="구성_요소_50_1" data-name="구성 요소 50 – 1" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <circle id="타원_14" data-name="타원 14" cx="24" cy="24" r="24" fill="#fff"/>
+  <g id="구성_요소_23_22" data-name="구성 요소 23 – 22" transform="translate(10 10)">
+    <rect id="사각형_100" data-name="사각형 100" width="29" height="29" fill="none"/>
+    <g id="그룹_282" data-name="그룹 282" transform="translate(3.575 5.695)">
+      <path id="패스_25" data-name="패스 25" d="M-11.5,1206.5H6.872" transform="translate(11.5 -1197.421)" fill="none" stroke="#000" stroke-linecap="round" stroke-width="2"/>
+      <path id="패스_26" data-name="패스 26" d="M34.333,1177.333l9.079,9.079-9.079,9.079" transform="translate(-22.814 -1177.333)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
