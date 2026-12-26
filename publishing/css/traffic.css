@@ -1,0 +1,292 @@
+@charset "UTF-8";
+/* =========================================================
+   황금본정형외과 - 교통사고 클리닉
+   기본: PC (1465px~)  /  태블릿: ~1464px  /  모바일: ~767px
+   ========================================================= */
+
+@font-face {font-family: 'Paperlogy';src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight: 600;font-style: normal;font-display: swap;}
+
+/* ---------- reset (필요 시 기존 공통 reset으로 대체) ---------- */
+*, *::before, *::after {box-sizing: border-box;}
+html, body, div, span, h1, h2, h3, h4, p, a, img, strong, em, dl, dt, dd, ol, ul, li, section, main, footer, address {margin: 0;padding: 0;border: 0;font: inherit;}
+ol, ul {list-style: none;}
+a {color: inherit;text-decoration: none;}
+img {display: block;max-width: 100%;}
+em, address {font-style: normal;}
+body {font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;color: #000;letter-spacing: -0.02em;word-break: keep-all;-webkit-font-smoothing: antialiased;}
+
+/* 줄바꿈 제어: pc / tm(태블릿+모바일) / ta(태블릿) / mo(모바일) */
+br.tm, br.ta, br.mo, .m-show {display: none;}
+
+/* ---------- common ---------- */
+.inner {position: relative;max-width: 1436px;margin: 0 auto;}
+
+.sec-eng {font-size: 14px;line-height: 32px;font-weight: 500;color: #0062a6;text-transform: uppercase;}
+.sec-tit {margin-top: 4px;font-family: 'Paperlogy', 'Pretendard', sans-serif;font-size: 50px;line-height: 70px;font-weight: 600;color: #000;}
+
+/* =========================================================
+   서브 비주얼
+   ========================================================= */
+.sub-visual {position: relative;display: flex;align-items: center;justify-content: center;height: 326px;background: url('../img/sub_visual_traffic.jpg') no-repeat center 57% / cover;text-align: center;}
+.sub-visual::before {content: '';position: absolute;inset: 0;background: rgba(0, 0, 0, .49);}
+.sub-visual-txt {position: relative;}
+.sub-visual-eng {font-size: 14px;line-height: 32px;font-weight: 500;color: #c5dbf7;}
+.sub-visual-tit {margin-top: 4px;font-size: 36px;line-height: 50px;font-weight: 600;color: #fff;}
+
+/* =========================================================
+   인트로
+   ========================================================= */
+.tr-intro {position: relative;height: 673px;padding-top: 178px;overflow: hidden;}
+.tr-intro-txt {position: relative;z-index: 1;}
+.tr-intro-desc {margin-top: 8px;font-size: 22px;line-height: 34px;font-weight: 500;}
+.tr-intro-img {position: absolute;left: 906px;top: -24px;width: 516px;}
+.tr-intro-img img {width: 100%;}
+
+/* =========================================================
+   이런 불편함이 있으신가요?
+   ========================================================= */
+.tr-symptom {position: relative;padding: 176px 0 140px;background: #f3f5fa;overflow: hidden;}
+.tr-symptom-circle {position: absolute;left: 50%;top: 300px;width: 1391px;height: 1391px;margin-left: -691px;border-radius: 50%;background: linear-gradient(352deg, #fff 26%, #c5dbf7 100%);opacity: .5;pointer-events: none;}
+.tr-symptom-list {width: 933px;margin: 110px auto 0;}
+.tr-symptom-list li {position: relative;display: flex;align-items: center;justify-content: center;gap: 10px;width: 486px;height: 90px;border-radius: 45px;background: #fff;filter: drop-shadow(0 0 5px rgba(0, 98, 166, .05));font-size: 32px;line-height: 50px;font-weight: 600;}
+.tr-symptom-list li + li {margin-top: 22px;}
+.tr-symptom-list li:nth-child(even) {margin-left: auto;}
+/* 말풍선 꼬리 */
+.tr-symptom-list li::after {content: '';position: absolute;top: 100%;left: 46px;border-top: 34px solid #fff;border-right: 34px solid transparent;}
+.tr-symptom-list li:nth-child(even)::after {left: auto;right: 46px;border-right: 0;border-left: 34px solid transparent;}
+.ico-excl {flex: none;display: inline-flex;align-items: center;justify-content: center;width: 35px;height: 35px;border-radius: 50%;background: #c5dbf7;font-family: 'Paperlogy', 'Pretendard', sans-serif;font-size: 28px;line-height: 1;font-weight: 600;color: #fff;}
+
+/* =========================================================
+   진료 과정
+   ========================================================= */
+.tr-process {padding: 177px 0 183px;}
+.tr-process-list {display: flex;justify-content: space-between;margin-top: 74px;}
+.tr-process-list li {width: 268px;}
+.tr-process-img {position: relative;}
+.tr-process-img img {width: 100%;aspect-ratio: 268 / 252;object-fit: cover;border-radius: 10px;}
+.tr-process-img .num {position: absolute;left: 16px;top: -32px;display: flex;align-items: center;justify-content: center;width: 60px;height: 60px;border-radius: 50%;background: #bf9a7b;font-family: 'Paperlogy', 'Pretendard', sans-serif;font-size: 36px;line-height: 1;font-weight: 600;color: #fff;}
+.tr-process-tit {display: block;margin-top: 18px;font-size: 32px;line-height: 50px;font-weight: 600;color: #0062a6;}
+.tr-process-desc {margin-top: 8px;font-size: 20px;line-height: 30px;font-weight: 400;}
+
+/* =========================================================
+   자동차보험 안내
+   ========================================================= */
+.tr-insurance {padding: 85px 0 142px;box-shadow: inset 0 0 15px rgba(0, 50, 93, .06);}
+.tr-insurance .inner {display: flex;}
+.tr-insurance-head {flex: none;width: 718px;}
+.tr-insurance-txt {margin-top: 15px;font-size: 22px;line-height: 34px;font-weight: 500;}
+.tr-insurance-txt .point {margin-top: 34px;color: #0062a6;}
+
+/* =========================================================
+   [공통] 진료시간 · 진료예약
+   ========================================================= */
+.ft-info {padding: 70px 0 93px;background: #00325d;color: #fff;}
+.ft-info .inner {display: flex;}
+.ft-info .sec-eng {color: #c5dbf7;}
+.ft-info-tit {margin-top: -14px;font-family: 'Paperlogy', 'Pretendard', sans-serif;font-size: 34px;line-height: 70px;font-weight: 600;}
+.ft-info-hours {flex: none;width: 614px;}
+.ft-info-reserve {margin-left: auto;width: 718px;}
+
+.ft-info-time {margin-top: 12px;padding: 21px 0 20px;border-top: 2px solid #fff;border-bottom: 2px solid #fff;font-size: 24px;line-height: 50px;font-weight: 500;}
+.ft-info-time div {display: flex;align-items: center;}
+.ft-info-time dt {width: 137px;margin-left: 19px;}
+.ft-info-time dd {position: relative;padding-left: 37px;}
+.ft-info-time dd::before {content: '';position: absolute;left: 0;top: 50%;width: 1px;height: 18px;margin-top: -9px;background: #fff;}
+.ft-info-notice {display: flex;gap: 24px;margin-top: 20px;}
+.ft-info-notice li {display: flex;align-items: center;gap: 10px;height: 42px;padding: 0 20px 0 12px;border: 2px solid #fff;border-radius: 21px;background: rgba(197, 219, 247, .2);font-size: 18px;line-height: 30px;white-space: nowrap;}
+.ft-info-notice li::before {content: '';flex: none;width: 20px;height: 20px;background: url('../img/ico_check.svg') no-repeat center / contain;}
+/* 박스(태블릿 레이아웃용 래퍼) */
+.ft-info-box {display: block;}
+
+.ft-info-links {display: grid;grid-template-columns: repeat(2, 346px);gap: 26px;margin-top: 16px;}
+.ft-info-links li {border-radius: 10px;background: #fff;box-shadow: 0 3px 3px rgba(0, 0, 0, .16);color: #000;}
+.ft-info-links a {display: flex;align-items: center;height: 113px;padding: 0 20px 0 21px;}
+.ft-info-links .ico {flex: none;width: 50px;height: 50px;margin-right: 18px;object-fit: contain;}
+.ft-info-links .txt {display: flex;flex-direction: column;}
+.ft-info-links strong {font-size: 24px;line-height: 32px;font-weight: 700;}
+.ft-info-links em {font-size: 18px;line-height: 26px;font-weight: 400;color: #707070;}
+.ft-info-links .arrow {flex: none;width: 48px;height: 48px;margin-left: auto;}
+.ft-info-links .arrow.mo {display: none;}
+
+/* =========================================================
+   [공통] 푸터
+   ========================================================= */
+.footer {padding: 54px 0 52px;background: #eee;}
+.footer .inner {display: flex;}
+.footer-logo {flex: none;width: 718px;}
+.footer-txt {font-size: 16px;line-height: 24px;color: #a4a4a4;}
+.footer-txt .lb {margin-right: 4px;color: #000;}
+.footer-txt .bar {margin: 0 12px;}
+.footer-links {display: flex;gap: 18px;margin-top: 16px;line-height: 30px;}
+.footer-links a {color: #000;}
+.footer-links .admin a {color: #a4a4a4;}
+
+
+/* =========================================================
+   TABLET (~1464px)
+   ========================================================= */
+@media (max-width: 1464px) {
+  br.pc {display: none;}
+  br.tm, br.ta {display: inline;}
+
+  .inner {max-width: none;padding: 0 60px;}
+
+  .sec-eng {font-size: 14px;line-height: 32px;}
+  .sec-tit {margin-top: 1px;font-size: 34px;line-height: 40px;}
+
+  /* 서브 비주얼 */
+  .sub-visual {height: 130px;}
+  .sub-visual-tit {margin-top: -9px;font-size: 24px;line-height: 40px;font-weight: 500;}
+
+  /* 인트로 */
+  .tr-intro {height: 392px;padding-top: 93px;}
+  .tr-intro-desc {max-width: 465px;font-size: 16px;line-height: 26px;}
+  .tr-intro-img {left: 508px;top: -21px;width: 309px;}
+
+  /* 증상 */
+  .tr-symptom {padding: 112px 0 97px;}
+  .tr-symptom-circle {top: 227px;width: 671px;height: 671px;margin-left: -330px;}
+  .tr-symptom-list {width: 572px;margin-top: 75px;}
+  .tr-symptom-list li {gap: 6px;width: 295px;height: 54px;border-radius: 27px;font-size: 18px;line-height: 30px;}
+  .tr-symptom-list li + li {margin-top: 14px;}
+  .tr-symptom-list li::after {left: 28px;border-top-width: 20px;border-right-width: 20px;}
+  .tr-symptom-list li:nth-child(even)::after {right: 28px;border-left-width: 20px;}
+  .ico-excl {width: 21px;height: 21px;font-size: 17px;}
+
+  /* 진료 과정 */
+  .tr-process {padding: 112px 0 122px;}
+  .tr-process-list {display: grid;grid-template-columns: repeat(6, 1fr);column-gap: 18px;row-gap: 58px;max-width: 648px;margin-top: 63px;}
+  .tr-process-list li {grid-column: span 2;width: auto;}
+  .tr-process-list li:nth-child(4) {grid-column: 2 / span 2;}
+  .tr-process-img img {aspect-ratio: 203 / 192;}
+  .tr-process-img .num {left: 13px;top: -24px;width: 45px;height: 45px;font-size: 26px;}
+  .tr-process-tit {margin-top: 14px;font-size: 22px;line-height: 37px;}
+  .tr-process-desc {margin-top: 0;font-size: 16px;line-height: 22px;font-weight: 500;}
+
+  /* 자동차보험 */
+  .tr-insurance {padding: 111px 0 134px;}
+  .tr-insurance .inner {display: block;}
+  .tr-insurance-head {width: auto;}
+  .tr-insurance-txt {margin-top: 10px;font-size: 16px;line-height: 26px;}
+  .tr-insurance-txt .point {margin-top: 26px;}
+
+  /* 진료시간 · 예약 */
+  .ft-info {padding: 63px 0 73px;}
+  .ft-info .inner {display: block;}
+  .ft-info-tit {margin-top: -16px;font-size: 30px;}
+  .ft-info-hours, .ft-info-reserve {width: auto;margin-left: 0;}
+  .ft-info-reserve {margin-top: 81px;}
+  .ft-info-box {display: flex;align-items: center;justify-content: space-between;margin-top: 19px;padding-right: 20px;border-top: 2px solid #fff;border-bottom: 2px solid #fff;}
+  .ft-info-time {margin-top: 0;padding: 16px 0 17px;border: 0;font-size: 18px;line-height: 36px;}
+  .ft-info-time dt {width: 100px;}
+  .ft-info-time dd {padding-left: 38px;}
+  .ft-info-time dd::before {height: 14px;margin-top: -7px;}
+  .ft-info-notice {flex-direction: column;gap: 16px;margin-top: 0;}
+  .ft-info-notice li {width: 231px;height: 38px;gap: 8px;padding: 0 12px;border-radius: 19px;font-size: 12px;line-height: 22px;}
+
+  .ft-info-links {grid-template-columns: repeat(2, 1fr);column-gap: 28px;row-gap: 29px;margin-top: 22px;}
+  .ft-info-links a {height: 101px;padding: 0 20px;}
+  .ft-info-links .ico {width: 44px;height: 44px;margin-right: 15px;}
+  .ft-info-links strong {font-size: 20px;line-height: 28px;}
+  .ft-info-links em {font-size: 15px;line-height: 21px;}
+  .ft-info-links .arrow {width: 40px;height: 40px;}
+  .ft-info-links .naver {order: 1;}
+  .ft-info-links .blog {order: 2;}
+  .ft-info-links .insta {order: 3;}
+  .ft-info-links .tel {order: 4;}
+
+  /* 푸터 */
+  .footer {padding: 40px 0 45px;text-align: center;}
+  .footer .inner {display: block;}
+  .footer-logo {width: auto;height: 52px;margin-bottom: 21px;}
+  .footer-txt {font-size: 14px;line-height: 24px;}
+  .footer-links {justify-content: center;margin-top: 14px;}
+  .footer-links .admin {display: none;}
+}
+
+
+/* =========================================================
+   MOBILE (~767px)
+   ========================================================= */
+@media (max-width: 767px) {
+  br.ta {display: none;}
+  br.mo {display: inline;}
+  .m-hide {display: none;}
+  .m-show {display: inline;}
+
+  .inner {padding: 0 24px;}
+
+  .sec-eng {font-size: 12px;line-height: 32px;}
+  .sec-tit {margin-top: -6px;font-size: 28px;line-height: 36px;}
+
+  /* 서브 비주얼 */
+  .sub-visual {height: 100px;}
+  .sub-visual-eng {font-size: 12px;}
+  .sub-visual-tit {margin-top: -13px;font-size: 20px;}
+
+  /* 인트로 */
+  .tr-intro {height: auto;padding-top: 56px;}
+  .tr-intro-desc {max-width: none;margin-top: 11px;font-size: 14px;line-height: 24px;}
+  .tr-intro-img {position: static;width: 307px;max-width: 100%;margin: 131px auto 37px;}
+
+  /* 증상 */
+  .tr-symptom {padding: 56px 0 71px;}
+  .tr-symptom-circle {top: 136px;width: 454px;height: 454px;margin-left: -227px;}
+  .tr-symptom-list {width: 326px;max-width: 100%;margin-top: 44px;}
+  .tr-symptom-list li {gap: 4px;width: 215px;height: 40px;border-radius: 20px;font-size: 14px;line-height: 22px;}
+  .tr-symptom-list li + li {margin-top: 22px;}
+  .tr-symptom-list li::after {left: 20px;border-top-width: 15px;border-right-width: 15px;}
+  .tr-symptom-list li:nth-child(even)::after {right: 20px;border-left-width: 15px;}
+  .ico-excl {width: 16px;height: 16px;font-size: 11px;}
+
+  /* 진료 과정 */
+  .tr-process {padding: 56px 0 72px;}
+  .tr-process-list {grid-template-columns: repeat(2, 1fr);column-gap: 13px;row-gap: 44px;max-width: none;margin-top: 39px;}
+  .tr-process-list li, .tr-process-list li:nth-child(4) {grid-column: auto;}
+  .tr-process-img img {aspect-ratio: 166 / 157;}
+  .tr-process-img .num {left: 12px;top: -16px;width: 32px;height: 32px;font-size: 20px;}
+  .tr-process-tit {margin-top: 11px;font-size: 18px;line-height: 30px;}
+  .tr-process-desc {font-size: 14px;line-height: 20px;}
+
+  /* 자동차보험 */
+  .tr-insurance {padding: 52px 0 50px;}
+  .tr-insurance-txt {font-size: 16px;line-height: 24px;}
+  .tr-insurance-txt .point {margin-top: 24px;}
+
+  /* 진료시간 · 예약 */
+  .ft-info {padding: 31px 0 40px;}
+  .ft-info-tit {margin-top: -23px;font-size: 28px;}
+  .ft-info-reserve {margin-top: 61px;}
+  .ft-info-box {display: block;margin-top: 0;padding: 0;border: 0;}
+  .ft-info-time {margin-top: 5px;padding: 9px 0 12px;border-top: 1px solid #fff;border-bottom: 1px solid #fff;font-size: 16px;line-height: 30px;}
+  .ft-info-time dt {width: 120px;margin-left: 0;}
+  .ft-info-time dd {padding-left: 18px;}
+  .ft-info-time dd::before {height: 12px;margin-top: -6px;}
+  .ft-info-notice {flex-direction: row;gap: 8px;margin-top: 19px;}
+  .ft-info-notice li {width: auto;height: 26px;gap: 4px;padding: 0 8px 0 6px;border-width: 1.5px;border-radius: 13px;font-size: 10px;line-height: 16px;}
+  .ft-info-notice li::before {width: 16px;height: 16px;}
+
+  .ft-info-links {column-gap: 16px;row-gap: 16px;margin-top: 1px;}
+  .ft-info-links a {flex-direction: column;justify-content: flex-start;height: 177px;padding: 18px 8px 0;text-align: center;}
+  .ft-info-links .ico {width: 44px;height: 44px;margin: 0;}
+  .ft-info-links .tel .ico {width: 40px;height: 40px;margin: 2px 0;}
+  .ft-info-links .txt {margin-top: 7px;}
+  .ft-info-links strong {font-size: 20px;line-height: 28px;}
+  .ft-info-links em {font-size: 14px;line-height: 20px;}
+  .ft-info-links .arrow {width: 34px;height: 34px;margin: 9px 0 0;}
+  .ft-info-links .arrow.pc-ta {display: none;}
+  .ft-info-links .arrow.mo {display: block;}
+  .ft-info-links .tel-num {display: block;margin-top: 9px;font-size: 18px;line-height: 34px;font-weight: 700;}
+  .ft-info-links .naver {order: 1;}
+  .ft-info-links .insta {order: 2;}
+  .ft-info-links .blog {order: 3;}
+  .ft-info-links .tel {order: 4;}
+
+  /* 푸터 */
+  .footer {padding: 35px 0 26px;}
+  .footer-logo {height: 38px;margin-bottom: 15px;}
+  .footer-txt {font-size: 10px;line-height: 16px;}
+  .footer-txt .lb {margin-right: 2px;}
+  .footer-txt .bar {margin: 0 4px;}
+  .footer-links {margin-top: 11px;font-size: 12px;line-height: 30px;}
+}

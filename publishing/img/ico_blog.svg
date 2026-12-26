@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50" height="50" viewBox="0 0 50 50">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="사각형_372" data-name="사각형 372" width="50" height="50" transform="translate(-2 -2)" fill="#3cb15b"/>
+    </clipPath>
+  </defs>
+  <g id="마스크_그룹_993" data-name="마스크 그룹 993" transform="translate(2 2)" clip-path="url(#clip-path)">
+    <path id="패스_488" data-name="패스 488" d="M37.007,0H9.16A9.16,9.16,0,0,0,0,9.16V37.007a9.159,9.159,0,0,0,9.16,9.16H37.007a9.16,9.16,0,0,0,9.16-9.16V9.16A9.16,9.16,0,0,0,37.007,0M19.263,36.87a9.177,9.177,0,0,1-5.8-2.086v1.6H8.541V9.93h4.925v8.575a9.178,9.178,0,0,1,5.8-2.087c5.3,0,9.6,4.578,9.6,10.226s-4.3,10.226-9.6,10.226m17.774,1.71H35.151V7.731h1.885Z" transform="translate(0 0)" fill="#3cb15b"/>
+    <path id="패스_489" data-name="패스 489" d="M21.756,25.79a5.8,5.8,0,0,0,0,11.6,5.8,5.8,0,0,0,0-11.6" transform="translate(-3.111 -4.944)" fill="#3cb15b"/>
+  </g>
+</svg>
