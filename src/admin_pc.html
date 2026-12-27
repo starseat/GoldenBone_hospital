@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, height=device-height, maximum-scale=1.0" />
+    <title>황금본정형외과의원 | 대구 수성구 정형외과</title>
+    <meta name="title" content="황금본정형외과의원 | 대구 수성구 정형외과" />
+    <meta name="keywords" content="수성구정형외과,황금동정형외과,황금본정형외과의원" />
+    <meta name="description" content="김범수 정형외과 전문의 진료. 척추·관절, 스포츠손상·외상, 도수·재활, 비수술 통증치료를 안내합니다." />
+    <meta property="fb:app_id" content="" />
+    <meta property="og:image" content="img/shareImage.png" />
+    <meta property="og:url" content="myoun.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="황금본정형외과의원 | 당신의 황금기를 위하여" />
+    <meta property="og:description" content="김범수 정형외과 전문의 진료. 척추·관절, 스포츠손상·외상, 도수·재활, 비수술 통증치료를 안내합니다." />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="naver-site-verification" content="2512de1bca3d91c7f537b5bede39e5dca79e0d0d" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <!-- slick -->
+    <script src="libs/jquery-2.1.4.min.js"></script>
+    <script src="libs/slick.min.js"></script>
+    <!-- css style -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- [공통] 메뉴-->
+    <div class="menu-wrap">
+      <div class="menu-inner">
+        <h1 class="menu-logo">
+          <a class="menu-home" href="index.html">
+            <img src="img/logo.svg" alt="황금본정형외과의원">
+          </a>
+        </h1>
+        <p class="mng-label">관리자</p>
+        <ul class="mng-util">
+          <li><a href="index.html">홈페이지</a></li>
+          <li><a class="logout-open" href="#logoutPop">로그아웃</a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- [공통] 메뉴 끝-->
+    <!-- 게시물 관리 -->
+    <main class="mng-wrap">
+      <section class="mng-box">
+        <div class="mng-top">
+          <h2 class="mng-tit">게시물 관리</h2>
+          <a class="mng-write" href="admin_write.html">게시물 작성</a>
+        </div>
+        <table class="mng-table">
+          <caption class="blind">게시물 목록</caption>
+          <colgroup>
+            <col class="mng-col1">
+            <col>
+            <col class="mng-col3">
+            <col class="mng-col4">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th class="mng-subject" scope="col">제목</th>
+              <th class="mng-date" scope="col">등록일</th>
+              <th scope="col">관리</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="mng-badge">공지</span></td>
+                <td class="mng-subject">11월 휴진 일정 안내</td>
+                <td class="mng-date">2026.11.16</td>
+                <td>
+                  <div class="mng-control">
+                    <a class="mng-edit" href="#">수정</a>
+                    <button class="mng-delete delete-open" type="button">삭제</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td class="mng-subject">게시물 2번</td>
+                <td class="mng-date">2026.10.16</td>
+                <td>
+                  <div class="mng-control">
+                    <a class="mng-edit" href="#">수정</a>
+                    <button class="mng-delete delete-open" type="button">삭제</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>01</td>
+                <td class="mng-subject">게시물 1번</td>
+                <td class="mng-date">2026.10.16</td>
+                <td>
+                  <div class="mng-control">
+                    <a class="mng-edit" href="#">수정</a>
+                    <button class="mng-delete delete-open" type="button">삭제</button>
+                  </div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <!-- 게시물 관리 끝 -->
+    <!-- [공통] 확인 팝업 (PC 전용) : 게시물 삭제 -->
+    <div class="confirm-pop mng-pop" id="deletePop" role="dialog" aria-modal="true" aria-labelledby="deleteTit" hidden>
+      <div class="confirm-dim"></div>
+      <div class="confirm-box">
+        <button class="confirm-close" type="button"><span class="blind">닫기</span></button>
+        <h2 class="confirm-tit" id="deleteTit">게시물을 삭제하시겠습니까?</h2>
+        <button class="confirm-btn" type="button">삭제</button>
+      </div>
+    </div>
+    <!-- [공통] 확인 팝업 (PC 전용) : 로그아웃 -->
+    <div class="confirm-pop mng-pop" id="logoutPop" role="dialog" aria-modal="true" aria-labelledby="logoutTit" hidden>
+      <div class="confirm-dim"></div>
+      <div class="confirm-box">
+        <button class="confirm-close" type="button"><span class="blind">닫기</span></button>
+        <h2 class="confirm-tit" id="logoutTit">로그아웃 하시겠습니까?</h2>
+        <button class="confirm-btn" type="button">확인</button>
+      </div>
+    </div>
+    <!-- [공통] 확인 팝업 끝 -->
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

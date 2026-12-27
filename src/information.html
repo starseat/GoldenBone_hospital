@@ -1,6 +1,89 @@
-<?php require __DIR__ . '/inc/head.php'; ?>
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, height=device-height, maximum-scale=1.0" />
+    <title>황금본정형외과의원 | 대구 수성구 정형외과</title>
+    <meta name="title" content="황금본정형외과의원 | 대구 수성구 정형외과" />
+    <meta name="keywords" content="수성구정형외과,황금동정형외과,황금본정형외과의원" />
+    <meta name="description" content="김범수 정형외과 전문의 진료. 척추·관절, 스포츠손상·외상, 도수·재활, 비수술 통증치료를 안내합니다." />
+    <meta property="fb:app_id" content="" />
+    <meta property="og:image" content="img/shareImage.png" />
+    <meta property="og:url" content="myoun.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="황금본정형외과의원 | 당신의 황금기를 위하여" />
+    <meta property="og:description" content="김범수 정형외과 전문의 진료. 척추·관절, 스포츠손상·외상, 도수·재활, 비수술 통증치료를 안내합니다." />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="naver-site-verification" content="2512de1bca3d91c7f537b5bede39e5dca79e0d0d" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <!-- slick -->
+    <script src="libs/jquery-2.1.4.min.js"></script>
+    <script src="libs/slick.min.js"></script>
+    <!-- css style -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <!-- [공통] 메뉴-->
-    <?php require __DIR__ . '/inc/menu.php'; ?>
+    <div class="menu-wrap">
+      <div class="menu-inner">
+        <h1 class="menu-logo">
+          <a class="menu-home" href="index.html">
+            <img src="img/logo.svg" alt="황금본정형외과의원">
+          </a>
+        </h1>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuNav">
+          <span class="menu-blind">메뉴 열기</span>
+        </button>
+        <div class="menu-dim"></div>
+        <nav class="menu-nav" id="menuNav" aria-label="주요 메뉴">
+          <div class="menu-head">
+            <a class="menu-home" href="index.html">
+              <span class="menu-mark" aria-hidden="true">본</span>
+              <span class="menu-name">황금본정형외과</span>
+            </a>
+            <button class="menu-close" type="button">
+              <span class="menu-blind">메뉴 닫기</span>
+            </button>
+          </div>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-row">
+                <a class="menu-link" href="information.html" aria-haspopup="true">병원 소개</a>
+                <button class="menu-more" type="button" aria-expanded="false" aria-controls="menuAbout">
+                  <span class="menu-blind">병원 소개 하위 메뉴</span>
+                </button>
+              </div>
+              <ul class="menu-drop" id="menuAbout">
+                <li class="menu-sub"><a class="menu-anchor" href="information.html#tab1">원장님 인사말</a></li>
+                <li class="menu-sub"><a class="menu-anchor" href="information.html#tab2">진료 안내 및 보유 장비</a></li>
+                <li class="menu-sub"><a class="menu-anchor" href="information.html#tab3">오시는 길</a></li>
+              </ul>
+            </li>
+            <li class="menu-item"><a class="menu-link" href="spine.html">척추·관절 클리닉</a></li>
+            <li class="menu-item"><a class="menu-link" href="sports.html">스포츠외상 클리닉</a></li>
+            <li class="menu-item"><a class="menu-link" href="manual.html">도수·재활 클리닉</a></li>
+            <li class="menu-item"><a class="menu-link" href="clinic.html">교통사고 클리닉</a></li>
+            <li class="menu-item"><a class="menu-link" href="therapy.html">수액 클리닉</a></li>
+            <li class="menu-item"><a class="menu-link" href="pediatric.html">소아 정형외과 클리닉</a></li>
+            <li class="menu-item">
+              <div class="menu-row">
+                <a class="menu-link" href="notice.html">이용안내</a>
+                <button class="menu-more" type="button" aria-expanded="false" aria-controls="menuGuide">
+                  <span class="menu-blind">이용안내 하위 메뉴</span>
+                </button>
+              </div>
+              <ul class="menu-drop" id="menuGuide">
+                <li class="menu-sub"><a class="menu-anchor" href="notice.html#tab1">공지사항</a></li>
+                <li class="menu-sub"><a class="menu-anchor" href="notice.html#tab2">진료 예약 안내</a></li>
+                <li class="menu-sub"><a class="menu-anchor" href="notice.html#tab3">비급여 안내</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
     <!-- [공통] 메뉴 끝-->
 
     <!-- [공통] 서브메인 시작 -->
@@ -17,7 +100,19 @@
 
       <!-- [공통] 서브탭 시작 -->
       <section class="sub-tab">
-<?php $tab = 1; require __DIR__ . '/inc/information_tab.php'; ?>
+        <div class="sub-tab-inner">
+          <ul class="sub-tab-list">
+            <li class="sub-tab-item is-active">
+              <a class="sub-tab-link" href="#tab1">원장님 인사말</a>
+            </li>
+            <li class="sub-tab-item">
+              <a class="sub-tab-link" href="#tab2">진료 안내 및 보유 장비</a>
+            </li>
+            <li class="sub-tab-item">
+              <a class="sub-tab-link" href="#tab3">오시는 길</a>
+            </li>
+          </ul>
+        </div>
         <div class="sub-tab-cont">
           <!-- 탭1 : 원장님 인사말 -->
           <div class="sub-tab-panel is-active" data-tab="tab1">
@@ -438,6 +533,218 @@
               </div>
             </div>
           </div>
+          <!-- 탭2 : 진료 안내 및 보유 장비 -->
+          <div class="sub-tab-panel" data-tab="tab2">
+            <!-- 진료시간 · 전화번호 -->
+            <div class="ci-intro">
+              <div class="inner">
+                <div class="ci-head">
+                  <p class="sec-eng">GOLDEN BONE INFORMATION</p>
+                  <h3 class="sec-tit">진료부터 검사·치료까지,<br>필요한 정보를 한눈에</h3>
+                </div>
+                <div class="ci-info">
+                  <div class="ci-row">
+                    <div class="ci-label">
+                      <p class="ci-eng">Time</p>
+                      <h4 class="ci-tit">진료시간 안내</h4>
+                    </div>
+                    <dl class="ci-time">
+                      <div><dt>평일</dt><dd>09:00 - 19:00</dd></div>
+                      <div><dt>토요일</dt><dd>09:00 - 13:00</dd></div>
+                      <div><dt>점심시간</dt><dd>13:00 - 14:00 <span class="ci-note">( 토요일 점심시간 X )</span></dd></div>
+                    </dl>
+                  </div>
+                  <div class="ci-row">
+                    <div class="ci-label">
+                      <p class="ci-eng">Tel</p>
+                      <h4 class="ci-tit">전화번호</h4>
+                    </div>
+                    <div class="ci-tel">
+                      <a class="ci-num" href="tel:053-248-8899">053-248-8899</a>
+                      <a class="ci-reserve" href="#" target="_blank" title="새 창 열림"><img src="img/icon_naver.svg" alt="">네이버 예약</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 병원 둘러보기 (층 버튼: 사진 묶음 전환 / 좌우 버튼·썸네일: 사진 이동) -->
+            <div class="ci-tour">
+              <div class="inner">
+                <p class="sec-eng">GOLDEN BONE Clinic Tour</p>
+                <h3 class="sec-tit">병원 둘러보기</h3>
+                <ul class="sp-program-tab ci-floor">
+                  <li><button class="sp-program-btn is-active" type="button" data-floor="2f">2F | 접수 안내 · 진료 센터</button></li>
+                  <li><button class="sp-program-btn" type="button" data-floor="3f">3F | 도수 · 물리 치료 센터</button></li>
+                </ul>
+                <div class="ci-gallery is-active" data-floor="2f">
+                  <div class="ci-photo">
+                    <ul class="ci-photo-list">
+                      <li class="ci-photo-item"><img src="img/info_tour01.jpg" alt="2층 출입구"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour02.jpg" alt="2층 접수·대기 공간"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour03.jpg" alt="2층 대기 공간"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour04.jpg" alt="2층 진료실"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour05.jpg" alt="2층 검사실"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour06.jpg" alt="2층 치료실"></li>
+                    </ul>
+                    <button class="arrow-btn arrow-prev ci-prev" type="button" aria-label="이전 사진"></button>
+                    <button class="arrow-btn arrow-next ci-next" type="button" aria-label="다음 사진"></button>
+                  </div>
+                  <ul class="ci-thumb">
+                    <li><button class="ci-thumb-btn is-active" type="button" aria-label="1번 사진 보기"><img src="img/info_tour01.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="2번 사진 보기"><img src="img/info_tour02.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="3번 사진 보기"><img src="img/info_tour03.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="4번 사진 보기"><img src="img/info_tour04.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="5번 사진 보기"><img src="img/info_tour05.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="6번 사진 보기"><img src="img/info_tour06.jpg" alt=""></button></li>
+                  </ul>
+                </div>
+                <div class="ci-gallery" data-floor="3f" hidden>
+                  <div class="ci-photo">
+                    <ul class="ci-photo-list">
+                      <li class="ci-photo-item"><img src="img/info_tour07.jpg" alt="3층 도수·물리 치료 센터 1"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour08.jpg" alt="3층 도수·물리 치료 센터 2"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour09.jpg" alt="3층 도수·물리 치료 센터 3"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour10.jpg" alt="3층 도수·물리 치료 센터 4"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour11.jpg" alt="3층 도수·물리 치료 센터 5"></li>
+                      <li class="ci-photo-item"><img src="img/info_tour12.jpg" alt="3층 도수·물리 치료 센터 6"></li>
+                    </ul>
+                    <button class="arrow-btn arrow-prev ci-prev" type="button" aria-label="이전 사진"></button>
+                    <button class="arrow-btn arrow-next ci-next" type="button" aria-label="다음 사진"></button>
+                  </div>
+                  <ul class="ci-thumb">
+                    <li><button class="ci-thumb-btn is-active" type="button" aria-label="1번 사진 보기"><img src="img/info_tour07.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="2번 사진 보기"><img src="img/info_tour08.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="3번 사진 보기"><img src="img/info_tour09.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="4번 사진 보기"><img src="img/info_tour10.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="5번 사진 보기"><img src="img/info_tour11.jpg" alt=""></button></li>
+                    <li><button class="ci-thumb-btn" type="button" aria-label="6번 사진 보기"><img src="img/info_tour12.jpg" alt=""></button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- 검사 · 치료 장비 (무한 롤링, 왼쪽 파란 카드 자리가 선택 영역) -->
+            <div class="ci-equip">
+              <div class="inner">
+                <p class="sec-eng">GOLDEN BONE EQUIPMENT</p>
+                <h3 class="sec-tit">검사 · 치료 장비</h3>
+                <div class="ci-slider">
+                  <ul class="ci-track">
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">X-RAY</strong>
+                      <p class="ci-card-txt">뼈와 관절의 형태와 정렬을 살펴봅니다. 골절 및 일부 퇴행성 변화 등을 확인하는 기본 영상검사입니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip01.png" alt="X-RAY 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">골밀도검사</strong>
+                      <p class="ci-card-txt">뼈의 밀도를 측정해 골 건강을 살펴봅니다. 골감소증 및 골다공증 등을 평가하는 검사입니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip02.png" alt="골밀도검사 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">C-ARM</strong>
+                      <p class="ci-card-txt">치료가 필요한 위치를 영상으로 확인합니다. 일부 신경·관절 관련 주사치료에서 영상으로 치료 위치를 확인하는 데 활용합니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip03.png" alt="C-ARM 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">근골격계 초음파</strong>
+                      <p class="ci-card-txt">근육·인대·힘줄의 상태를 실시간으로 살펴봅니다. 관절 주변 연부조직 검사와 일부 초음파 유도하 치료에 활용합니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip04.png" alt="근골격계 초음파 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">견인치료</strong>
+                      <p class="ci-card-txt">목과 허리의 불편함에 따라 적용하는 물리치료입니다. 기계적인 견인력을 이용하며 환자의 진료 결과에 따라 적용 여부를 결정합니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip05.png" alt="견인치료 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">체외충격파</strong>
+                      <p class="ci-card-txt">몸 밖에서 고에너지 충격파를 전달하는 치료입니다. 일부 근골격계 질환에 적용할 수 있으며 개인 상태에 따라 결정합니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip06.png" alt="체외충격파 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">신장분사 치료</strong>
+                      <p class="ci-card-txt">통증 부위에 극저온 가스를 분사하는 치료입니다. 혈관을 수축시키고 통증 유발 신경 섬유의 작용을 차단하여 염증과 통증을 완화시킵니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip07.png" alt="신장분사 치료 장비"></div>
+                    </li>
+                    <li class="ci-card">
+                      <strong class="ci-card-tit">이온삼투요법</strong>
+                      <p class="ci-card-txt">미세전류를 이용해 약물 성분을 전달합니다. 이온화된 약물을 피부를 통해 전달하는 물리치료 방법입니다.</p>
+                      <div class="ci-card-img"><img src="img/info_equip08.png" alt="이온삼투요법 장비"></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 탭3 : 오시는 길 (지도·정보 행은 index 오시는길 location- 재사용) -->
+          <div class="sub-tab-panel" data-tab="tab3">
+            <div class="inner info-location">
+              <div class="nt-intro">
+                <p class="sec-eng">GOLDEN BONE LOCATION</p>
+                <h3 class="sec-tit">처음 방문하는 길도<br> 쉽게 찾으실 수 있도록</h3>
+              </div>
+
+              <div class="location-map">
+                <div id="locationMap" class="location-canvas" data-key=""></div>
+                <div class="location-pin" aria-hidden="true">
+                  <div class="location-pin-card">
+                    <img src="img/favicon.png" alt="">
+                    <span>황금본정형외과</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="location-info">
+                <div class="location-block">
+                  <div class="location-head">
+                    <span class="location-kicker">ADDRESS</span>
+                    <strong class="location-title">오시는 길</strong>
+                  </div>
+                  <div class="location-body">
+                    <p class="location-address">대구광역시 수성구 청수로 152 2층·3층, 황금본정형외과의원</p>
+                    <p class="location-point">황금네거리 3호선 황금역 1번 출구 바로 앞</p>
+                  </div>
+                </div>
+                <div class="location-block">
+                  <div class="location-head">
+                    <span class="location-kicker">PUBLIC TRANSPORTATION</span>
+                    <strong class="location-title">대중교통 이용</strong>
+                  </div>
+                  <div class="location-body">
+                    <div class="info-guide">
+                      <p class="info-label">[지하철 이용 시]</p>
+                      <p class="info-txt">3호선 황금역 1번 출구 → 도보 약 1분</p>
+                    </div>
+                    <div class="info-guide">
+                      <p class="info-label">[버스 이용 시]</p>
+                      <p class="info-txt">황금네거리 인근 버스정류장 하차 후 도보 이동<br>황금네거리 일대에는 급행 및 일반 / 수성권 노선이 운행되고 있습니다.</p>
+                    </div>
+                    <ol class="info-list">
+                      <li><span class="info-num">1</span>헬로 tv대구방송건너 버스 정류장에서 도보 약 1분</li>
+                      <li><span class="info-num">2</span>황금네거리1 버스 정류장에서 도보 약 1분</li>
+                      <li><span class="info-num">3</span>황금네거리2 버스 정류장에서 도보 약 3분</li>
+                      <li><span class="info-num">4</span>SK리더스뷰앞 버스 정류장에서 도보 약 4분</li>
+                    </ol>
+                  </div>
+                </div>
+                <div class="location-block">
+                  <div class="location-head">
+                    <span class="location-kicker">PARKING</span>
+                    <strong class="location-title">주차 안내</strong>
+                  </div>
+                  <div class="location-body">
+                    <div class="info-park">
+                      <img src="img/sub2_parking.jpg" alt="주차 안내 약도: P1 건물 내 타워주차, P2 수성 SK 리더스뷰 지하상가 주차장">
+                    </div>
+                    <ul class="info-list info-park-list">
+                      <li><span class="info-num">P1</span>건물 내 타워주차</li>
+                      <li><span class="info-num">P2</span>수성 SK 리더스뷰 지하상가 주차장 이용 가능</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <!-- [공통] 서브탭 끝 -->
@@ -446,11 +753,148 @@
     <!-- [공통] 서브메인 끝 -->
     
     <!-- [공통] 퀵메뉴 -->
-    <?php require __DIR__ . '/inc/quick.php'; ?>
+    <div class="quick-wrap">
+      <ul class="visual-sns">
+        <li>
+          <a class="visual-link naver" href="#reserve">
+            <span class="visual-icon" aria-hidden="true">
+              <img src="img/icon_naver.svg" alt="네이버 예약">
+            </span>
+            <span class="visual-name">네이버 예약</span>
+          </a>
+        </li>
+        <li>
+          <a class="visual-link blog" href="#blog">
+            <span class="visual-icon" aria-hidden="true">
+              <img src="img/icon_blog.svg" alt="블로그">
+            </span>
+            <span class="visual-name">블로그</span>
+          </a>
+        </li>
+        <li>
+          <a class="visual-link instagram" href="#instagram">
+            <span class="visual-icon" aria-hidden="true">
+              <img src="img/icon_instagram.svg" alt="인스타그램">
+            </span>
+            <span class="visual-name">인스타그램</span>
+          </a>
+        </li>
+      </ul>
+    </div>
     <!-- [공통] 퀵메뉴 끝-->
 
     <!-- [공통] 진료시간 · 진료예약 -->
-    <?php require __DIR__ . '/inc/ft_info.php'; ?>
+    <section class="ft-info">
+      <div class="inner">
+        <div class="ft-info-hours">
+          <p class="sec-eng">CONSULTATION HOURS</p>
+          <h3 class="ft-info-tit">진료시간</h3>
+          <div class="ft-info-box">
+            <dl class="ft-info-time">
+              <div><dt>평일</dt><dd>09:00 - 19:00</dd></div>
+              <div><dt>토요일</dt><dd>09:00 - 13:00</dd></div>
+              <div><dt>점심시간</dt><dd>13:00 - 14:00</dd></div>
+            </dl>
+            <ul class="ft-info-notice">
+              <li>일요일 및 공휴일은 휴진입니다.</li>
+              <li>토요일은 점심시간 없이 진료합니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ft-info-reserve">
+          <p class="sec-eng">RESERVATION &amp; NEWS</p>
+          <h3 class="ft-info-tit">진료예약 · 소식</h3>
+          <ul class="ft-info-links">
+            <li class="naver">
+              <a href="#" target="_blank" title="새 창 열림">
+                <img class="ico" src="img/ico_naver.svg" alt="">
+                <span class="txt"><strong>네이버 예약</strong><em>간편하게 진료 예약하기</em></span>
+                <img class="arrow" src="img/icon_arrow0301.svg" alt="">
+                <img class="arrow arrow-hover" src="img/icon_arrow0302.svg" alt="">
+              </a>
+            </li>
+            <li class="tel">
+              <a href="tel:053-248-8899">
+                <img class="ico" src="img/ico_phone.svg" alt="">
+                <span class="txt"><strong><span class="m-hide">053-248-8899</span><span class="m-show">전화 문의</span></strong><em><span class="m-hide">전화로 예약/문의</span><span class="m-show">진료 예약 및 상담</span></em></span>
+                <span class="tel-num m-show">053-248-8899</span>
+              </a>
+            </li>
+            <li class="insta">
+              <a href="#" target="_blank" title="새 창 열림">
+                <img class="ico" src="img/ico_instagram.png" alt="">
+                <span class="txt"><strong>인스타그램</strong><em>병원 소식과 건강정보</em></span>
+                <img class="arrow" src="img/icon_arrow0301.svg" alt="">
+                <img class="arrow arrow-hover" src="img/icon_arrow0302.svg" alt="">
+              </a>
+            </li>
+            <li class="blog">
+              <a href="#" target="_blank" title="새 창 열림">
+                <img class="ico" src="img/ico_blog.svg" alt="">
+                <span class="txt"><strong>네이버 블로그</strong><em>진료 안내와 건강정보</em></span>
+                <img class="arrow" src="img/icon_arrow0301.svg" alt="">
+                <img class="arrow arrow-hover" src="img/icon_arrow0302.svg" alt="">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- [공통] 푸터 -->
-    <?php require __DIR__ . '/inc/footer.php'; ?>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-logo"><img src="img/logo_footer.svg" alt="황금본정형외과의원"></div>
+        <div class="footer-txt">
+          <address>
+            <em class="lb">황금본정형외과</em><span class="bar">|</span><em class="lb">대표자</em> 김범수<span class="bar">|</span><em class="lb">사업자등록번호</em> 642-98-01611<br>
+            <em class="lb">TEL.</em> 053-248-8899<span class="bar">|</span><em class="lb">FAX.</em> 053-248-8898<span class="bar">|</span>대구광역시 수성구 청수로 152 2-3층
+          </address>
+          <p class="copy">COPYRIGHT © 2026 GOLDEN BONE ORTHOPEDIC CLINIC.<br class="mo"> ALL RIGHTS RESERVED.</p>
+          <ul class="footer-links">
+            <li><a class="privacy-open" href="#privacyPop">개인정보처리방침</a></li>
+            <li class="admin"><a class="admin-open" href="#adminPop">관리자 페이지</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <!-- [공통] 푸터 끝-->
+    <!-- [공통] 개인정보처리방침 팝업 -->
+    <div class="privacy-pop" id="privacyPop" role="dialog" aria-modal="true" aria-labelledby="privacyTit" hidden>
+      <div class="privacy-dim"></div>
+      <div class="privacy-box">
+        <div class="privacy-head">
+          <h2 class="privacy-tit" id="privacyTit">개인정보처리방침</h2>
+          <button class="privacy-close" type="button"><span class="blind">닫기</span></button>
+        </div>
+        <div class="privacy-body" tabindex="0">
+          <p><strong>황금본정형외과의원</strong>(이하 "병원")은 환자 및 홈페이지 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」, 「의료법」 등 관련 법령을 준수하고 있습니다.</p>
+          <p>병원은 개인정보를 적법하고 안전하게 처리하며, 개인정보의 수집 및 이용 목적, 보유기간, 보호조치 등에 관한 사항을 안내하기 위해 다음과 같이 개인정보처리방침을 수립하고 공개합니다.<br>본 방침은 홈페이지 이용 및 병원의 진료서비스 제공 과정에서 처리하는 개인정보에 적용됩니다.</p>
+          <p><strong>제1조. 개인정보의 수집 항목 및 수집 방법</strong><br>① 병원은 진료 및 예약, 상담 등 서비스 제공에 필요한 최소한의 개인정보를 수집합니다.<br>1. 홈페이지 이용<br>- 병원 홈페이지는 별도의 회원가입 및 로그인 기능을 운영하지 않습니다.<br>- 이에 따라 홈페이지 회원가입을 위한 로그인 ID 및 비밀번호를 수집하지 않습니다.<br>- 홈페이지 이용 과정에서 IP 주소, 접속 일시, 브라우저 정보 등 접속기록이 생성될 수 있습니다.<br>2. 예약 및 상담<br>- 수집 항목: 성명, 연락처, 예약 희망 일시, 상담 내용 등 실제 접수에 필요한 정보<br>- 수집 방법: 전화 상담, 내원 접수 및 병원에서 실제 운영하는 예약·상담 채널<br>3. 진료 접수 및 의료서비스 제공<br>- 기본정보: 성명, 생년월일, 성별, 주소, 연락처 등 진료 접수에 필요한 정보<br>- 법령상 필요한 정보: 건강보험 자격 확인 및 요양급여 청구 등에 필요한 정보<br>- 진료정보: 병력, 증상, 진단명, 검사 결과, 처방 및 치료 내역 등<br>- 기타정보: 보호자 정보 등 진료 과정에서 필요한 정보<br>주민등록번호 등 고유식별정보는 관계 법령에서 처리를 허용하는 범위 내에서 처리합니다.<br>② 병력, 진료기록, 검사 결과 등 건강에 관한 민감정보는 「개인정보 보호법」 제23조에 따라 별도의 동의를 받거나 법령에서 처리를 허용하는 경우에 한해 수집·이용합니다.<br>③ 병원은 홈페이지 이용자에게 불필요한 개인정보의 제공을 요구하지 않습니다.</p>
+          <p><strong>제2조. 개인정보의 처리 목적</strong><br>병원은 수집한 개인정보를 다음의 목적을 위해 처리합니다.<br>① 진료서비스 제공<br>- 환자 확인 및 진료 접수<br>- 진단, 검사, 치료, 처방 및 진료기록 관리<br>- 진료비 수납 및 건강보험 관련 업무<br>② 예약 및 상담<br>- 진료예약 접수 및 일정 확인<br>- 전화 및 내원 상담<br>- 예약 변경 및 관련 안내사항 전달<br>③ 환자 관리 및 민원처리<br>- 진료 관련 문의사항 응대<br>- 진료기록 열람 및 증명서 발급<br>- 민원처리 및 서비스 관련 고지사항 전달<br>④ 법령에 따른 의무 이행<br>- 진료기록의 작성 및 보존<br>- 건강보험 요양급여 청구 및 관련 업무<br>- 관계 법령에서 정한 보고 및 자료제출 의무 이행<br>⑤ 병원 소식 및 서비스 안내<br>- 병원 운영 및 진료 일정 변경 등 필요한 안내<br>- 별도 동의를 받은 경우에 한한 홍보 및 광고성 정보 제공<br>병원은 위 목적 이외의 용도로 개인정보를 이용하지 않으며, 이용 목적이 변경되는 경우 관련 법령에 따라 필요한 조치를 이행합니다.</p>
+          <p><strong>제3조. 개인정보의 처리 및 보유기간</strong><br>병원은 개인정보의 수집 및 이용 목적이 달성되거나 법령에 따른 보유기간이 종료되면 해당 정보를 지체 없이 파기합니다. 다만, 「의료법 시행규칙」 제15조에 따라 진료 관련 기록은 다음 기간 동안 보존합니다.</p>
+        </div>
+      </div>
+    </div>
+    <!-- [공통] 개인정보처리방침 팝업 끝 -->
+    <!-- [공통] 관리자 로그인 팝업 (PC 전용) -->
+    <div class="admin-pop" id="adminPop" role="dialog" aria-modal="true" aria-labelledby="adminTit" hidden>
+      <div class="admin-dim"></div>
+      <div class="admin-box">
+        <button class="admin-close" type="button"><span class="blind">닫기</span></button>
+        <h2 class="admin-tit" id="adminTit">관리자 로그인</h2>
+        <p class="admin-desc">관리자 전용 로그인입니다.</p>
+        <form class="admin-form" action="#" method="post">
+          <label class="blind" for="adminId">아이디</label>
+          <input class="admin-input admin-id" id="adminId" name="adminId" type="text" placeholder="아이디 입력" autocomplete="username">
+          <label class="blind" for="adminPw">비밀번호</label>
+          <input class="admin-input admin-pw" id="adminPw" name="adminPw" type="password" placeholder="비밀번호 입력" autocomplete="current-password">
+          <button class="admin-btn" type="submit">로그인</button>
+        </form>
+      </div>
+    </div>
+    <!-- [공통] 관리자 로그인 팝업 끝 -->
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
