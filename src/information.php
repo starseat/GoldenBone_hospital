@@ -599,15 +599,7 @@
                 <h3 class="sec-tit">처음 방문하는 길도<br> 쉽게 찾으실 수 있도록</h3>
               </div>
 
-              <div class="location-map">
-                <div id="locationMap" class="location-canvas" data-key=""></div>
-                <div class="location-pin" aria-hidden="true">
-                  <div class="location-pin-card">
-                    <img src="img/favicon.png" alt="">
-                    <span>황금본정형외과</span>
-                  </div>
-                </div>
-              </div>
+<?php require __DIR__ . '/inc/location_map.php'; ?>
 
               <div class="location-info">
                 <div class="location-block">

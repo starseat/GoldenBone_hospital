@@ -131,15 +131,7 @@
     <!--오시는길-->
     <section class="location-wrap">
       <div class="location-inner">
-        <div class="location-map">
-          <div id="locationMap" class="location-canvas" data-key=""></div>
-          <div class="location-pin" aria-hidden="true">
-            <div class="location-pin-card">
-              <img src="img/favicon.png" alt="">
-              <span>황금본정형외과</span>
-            </div>
-          </div>
-        </div>
+<?php require __DIR__ . '/inc/location_map.php'; ?>
         <div class="location-info">
           <div class="location-block">
             <div class="location-head">

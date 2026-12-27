@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/common/notice_list.php'; ?>
+<?php
+$notice_keyword = is_string($_GET['q'] ?? null) ? $_GET['q'] : '';
+require __DIR__ . '/common/notice_list.php';
+?>
 <?php require __DIR__ . '/inc/head.php'; ?>
 <?php require __DIR__ . '/inc/menu.php'; ?>
     <link rel="stylesheet" href="css/notice.css" />
@@ -48,14 +51,14 @@
                     <a class="mng-write" href="admin/notice.php">게시물 관리</a>
 <?php endif; ?>
                   </p>
-                  <form class="nt-search" action="#" role="search">
+                  <form class="nt-search-db" action="notice.php" method="get" role="search">
                     <label class="blind" for="ntSearch">공지사항 검색</label>
-                    <input class="nt-search-input" id="ntSearch" type="search" placeholder="검색어를 입력하세요.">
+                    <input class="nt-search-input" id="ntSearch" type="search" name="q" maxlength="60" value="<?= htmlspecialchars($notice_keyword, ENT_QUOTES, 'UTF-8') ?>" placeholder="검색어를 입력하세요.">
                     <button class="nt-search-btn" type="submit"><span class="blind">검색</span></button>
                   </form>
                 </div>
                 <!-- 목록: 상단 고정(marked = 1) 최대 5개 + 전체 글 10개 -->
-                <ul class="nt-board-list-db"<?= $notice_total ? '' : ' hidden' ?>>
+                <ul class="nt-board-list-db"<?= $notice_total || $notice_pinned ? '' : ' hidden' ?>>
 <?php foreach ($notice_pinned as $row): ?>
                   <li>
                     <a class="nt-board-link" href="notice-view.php?seq=<?= (int) $row['seq'] ?>">
@@ -77,7 +80,7 @@
                 </ul>
 
                 <!-- 게시물이 없는 경우 -->
-                <div class="nt-board-empty-db"<?= $notice_total ? ' hidden' : '' ?>>게시물이 없습니다</div>
+                <div class="nt-board-empty-db"<?= $notice_total ? ' hidden' : '' ?>><?= $notice_keyword !== '' ? '검색 결과가 없습니다' : '게시물이 없습니다' ?></div>
 
                 <!-- 페이징 -->
 <?php $paging_class = 'nt-paging-db'; require __DIR__ . '/inc/notice_paging.php'; ?>

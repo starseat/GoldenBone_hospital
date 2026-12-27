@@ -4,6 +4,9 @@ $block_start = intdiv($notice_page - 1, NOTICE_PAGE_BLOCK) * NOTICE_PAGE_BLOCK +
 $block_end = min($block_start + NOTICE_PAGE_BLOCK - 1, $notice_pages);
 ?>
                 <form class="<?= $paging_class ?? 'nt-paging' ?>" action="notice.php" method="get" aria-label="페이지 이동"<?= $notice_total ? '' : ' hidden' ?>>
+<?php if (($notice_keyword ?? '') !== ''): ?>
+                  <input type="hidden" name="q" value="<?= htmlspecialchars($notice_keyword, ENT_QUOTES, 'UTF-8') ?>">
+<?php endif; ?>
 <?php if ($block_start > 1): ?>
                   <button type="submit" name="page" value="<?= $block_start - 1 ?>" aria-label="이전 페이지">&lt;</button>
 <?php endif; ?>
