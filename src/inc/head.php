@@ -23,11 +23,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     <meta property="og:description" content="김범수 정형외과 전문의 진료. 척추·관절, 스포츠손상·외상, 도수·재활, 비수술 통증치료를 안내합니다." />
     <meta name="format-detection" content="telephone=no">
     <meta name="naver-site-verification" content="2512de1bca3d91c7f537b5bede39e5dca79e0d0d" />
-    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
-    <!-- slick -->
-    <script src="libs/jquery-2.1.4.min.js"></script>
-    <script src="libs/slick.min.js"></script>
+    <link rel="icon" href="<?= $base ?? '' ?>img/favicon.ico" type="image/x-icon" />
+    <script src="<?= $base ?? '' ?>libs/jquery-3.7.1.min.js"></script>
     <!-- css style -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="<?= $base ?? '' ?>css/style.css" />
   </head>
   <body>

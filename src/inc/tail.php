@@ -6,7 +6,7 @@
  */
 $page_scripts = $page_scripts ?? [];
 ?>
-    <script src="js/script.js"></script>
+    <script src="<?= $base ?? '' ?>js/script.js"></script>
 <?php foreach ($page_scripts as $script): ?>
     <script src="<?= htmlspecialchars($script, ENT_QUOTES, 'UTF-8') ?>"></script>
 <?php endforeach; ?>

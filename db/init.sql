@@ -15,7 +15,7 @@ CREATE TABLE members (
 CREATE TABLE notice (
 	seq BIGINT NOT NULL AUTO_INCREMENT,
     writer_seq BIGINT NOT NULL,
-	title VARCHAR(32) NULL DEFAULT NULL,
+	title VARCHAR(64) NULL DEFAULT NULL,
     marked CHAR(1) NOT NULL DEFAULT '0',  -- 0: 일반, 1: 마킹
 	created_at DATETIME NOT NULL DEFAULT now(),
 	updated_at DATETIME NOT NULL DEFAULT now(),

@@ -49,7 +49,7 @@ function returnPage() {
     $url = parse_url($_SERVER['HTTP_REFERER'] ?? '');
     $host = ($url['host'] ?? '') . (isset($url['port']) ? ':' . $url['port'] : '');
     $path = $url['path'] ?? '';
-    if ($host !== ($_SERVER['HTTP_HOST'] ?? '') || $path === '' || strpos($path, '//') === 0 || strpos($path, '/common/') === 0) {
+    if ($host !== ($_SERVER['HTTP_HOST'] ?? '') || $path === '' || strpos($path, '//') === 0 || strpos($path, '/common/') === 0 || strpos($path, '/admin_') === 0 || strpos($path, '/admin/') === 0) {
         return '/index.php';
     }
     $query = isset($url['query']) ? '?' . $url['query'] : '';

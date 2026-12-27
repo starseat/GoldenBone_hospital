@@ -1,6 +1,7 @@
 <?php require __DIR__ . '/common/notice_list.php'; ?>
 <?php require __DIR__ . '/inc/head.php'; ?>
 <?php require __DIR__ . '/inc/menu.php'; ?>
+    <link rel="stylesheet" href="css/notice.css" />
 
     <!-- [공통] 서브메인 시작 -->
     <main id="container" class="aa-temp">
@@ -42,7 +43,11 @@
               <!-- 공지사항 목록 -->
               <div class="nt-board">
                 <div class="nt-board-top">
-                  <p class="nt-board-total">총 <span class="nt-board-count-db"><?= $notice_total ?></span>건</p>
+                  <p class="nt-board-total">총 <span class="nt-board-count-db"><?= $notice_total ?></span>건
+<?php if (!empty($_SESSION['is_login'])): ?>
+                    <a class="mng-write" href="admin/notice.php">게시물 관리</a>
+<?php endif; ?>
+                  </p>
                   <form class="nt-search" action="#" role="search">
                     <label class="blind" for="ntSearch">공지사항 검색</label>
                     <input class="nt-search-input" id="ntSearch" type="search" placeholder="검색어를 입력하세요.">
@@ -53,7 +58,7 @@
                 <ul class="nt-board-list-db"<?= $notice_total ? '' : ' hidden' ?>>
 <?php foreach ($notice_pinned as $row): ?>
                   <li>
-                    <a class="nt-board-link" href="#notice-<?= (int) $row['seq'] ?>">
+                    <a class="nt-board-link" href="notice-view.php?seq=<?= (int) $row['seq'] ?>">
                       <span class="nt-board-badge">공지</span>
                       <strong class="nt-board-tit"><?= htmlspecialchars((string) $row['title'], ENT_QUOTES, 'UTF-8') ?></strong>
                       <span class="nt-board-date"><?= date('Y.m.d', strtotime($row['created_at'])) ?></span>
@@ -62,7 +67,7 @@
 <?php endforeach; ?>
 <?php foreach ($notice_posts as $i => $row): ?>
                   <li>
-                    <a class="nt-board-link" href="#notice-<?= (int) $row['seq'] ?>">
+                    <a class="nt-board-link" href="notice-view.php?seq=<?= (int) $row['seq'] ?>">
                       <span class="nt-board-num"><?= $notice_total - ($notice_page - 1) * NOTICE_PER_PAGE - $i ?></span>
                       <strong class="nt-board-tit"><?= htmlspecialchars((string) $row['title'], ENT_QUOTES, 'UTF-8') ?></strong>
                       <span class="nt-board-date"><?= date('Y.m.d', strtotime($row['created_at'])) ?></span>
@@ -75,40 +80,9 @@
                 <div class="nt-board-empty-db"<?= $notice_total ? ' hidden' : '' ?>>게시물이 없습니다</div>
 
                 <!-- 페이징 -->
-<?php
-$block_start = intdiv($notice_page - 1, NOTICE_PAGE_BLOCK) * NOTICE_PAGE_BLOCK + 1;
-$block_end = min($block_start + NOTICE_PAGE_BLOCK - 1, $notice_pages);
-?>
-                <form class="nt-paging-db" action="notice.php" method="get" aria-label="페이지 이동"<?= $notice_total ? '' : ' hidden' ?>>
-<?php if ($block_start > 1): ?>
-                  <button type="submit" name="page" value="<?= $block_start - 1 ?>" aria-label="이전 페이지">&lt;</button>
-<?php endif; ?>
-<?php for ($p = $block_start; $p <= $block_end; $p++): ?>
-                  <button type="submit" name="page" value="<?= $p ?>"<?= $p === $notice_page ? ' class="is-active" aria-current="page"' : '' ?>><?= $p ?></button>
-<?php endfor; ?>
-<?php if ($block_end < $notice_pages): ?>
-                  <button type="submit" name="page" value="<?= $block_end + 1 ?>" aria-label="다음 페이지">&gt;</button>
-<?php endif; ?>
-                </form>
+<?php $paging_class = 'nt-paging-db'; require __DIR__ . '/inc/notice_paging.php'; ?>
               </div>
 
-              <!-- 공지사항 뷰어 (목록 글을 누르면 목록 대신 보임) -->
-              <article class="nt-view" hidden>
-                <div class="nt-view-head">
-                  <span class="nt-view-mark"></span>
-                  <strong class="nt-view-tit"></strong>
-                  <span class="nt-view-date"></span>
-                </div>
-                <div class="nt-view-body">
-                  <img src="img/notice_demo.jpg" alt="임시 이미지">
-                  <p>1번 휴무입니다. 감사합니다</p>
-                </div>
-                <div class="nt-view-nav">
-                  <a class="nt-view-prev" href="#">이전 게시글</a>
-                  <button class="nt-view-list" type="button">목록 보기</button>
-                  <a class="nt-view-next" href="#">다음 게시글</a>
-                </div>
-              </article>
             </div>
           </div>
 

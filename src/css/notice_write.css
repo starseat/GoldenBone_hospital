@@ -1,0 +1,7 @@
+/* 공지 작성 / 수정 */
+.mng-help {margin-top: 8px;font-size: 15px;line-height: 22px;color: #777;}
+.mng-form .note-editor {background: #fff;}
+/* style.css 의 초기화 때문에 안 보이는 서식을 편집 영역에서 되살림 */
+.note-editable b, .note-editable strong {font-weight: 700;}
+.note-editable u {text-decoration: underline;}
+.note-editable img {max-width: 100%;}
