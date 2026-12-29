@@ -19,7 +19,7 @@
           <div class="sp-intro-txt">
             <p class="sec-eng">SPORTS INJURY CLINIC</p>
             <h3 class="sec-tit">운동 중 생긴 통증,<br> 계속 움직여도 될까요?</h3>
-            <p class="sp-intro-desc">넘어지거나 부딪힌 뒤의 통증, 반복되는 운동 중 불편함까지.<br class="pc"><br class="ta"> 골절·염좌·근육·인대·힘줄 손상 여부를 진찰과 필요한 검사로 살펴봅니다.</p>
+            <p class="sp-intro-desc">넘어지거나 부딪힌 뒤의 통증, 반복되는 운동 중 불편함까지.<br/>골절·염좌·근육·인대·힘줄 손상 여부를 진찰과 필요한 검사로 살펴봅니다.</p>
           </div>
           <picture class="sp-intro-img">
             <source media="(max-width: 767px)" srcset="img/m/sub6_01.jpg" />
@@ -60,7 +60,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">신장분사 치료</strong>
                 <div class="sp-program-desc">
-                  <p>이산화탄소를 이용해 통증 부위에 극저온 가스를 분사하여 혈관을 수축시키고 통증 유발 신경 섬유의 작용을 차단하여 염증과 통증을 완화시키는 방법입니다.</p>
+                  <p>이산화탄소를 이용해 통증 부위에 극저온 가스를 분사하여 <br class="tablet"/>혈관을 수축시키고 통증 유발 신경 섬유의 작용을 차단하여 <br class="tablet"/>염증과 통증을 완화시키는 방법입니다.</p>
                 </div>
               </div>
             </div>
@@ -69,7 +69,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">이온삼투치료</strong>
                 <div class="sp-program-desc">
-                  <p>전기 자극을 이용해 특정 약물의 이온을 피부를 통해 원하는 부위에 효과적으로 침투시키는 치료법입니다.</p>
+                  <p>전기 자극을 이용해 특정 약물의 이온을 <br class="tablet"/>피부를 통해 원하는 부위에 효과적으로 침투시키는 치료법입니다.</p>
                   <p>신장분사 치료와 병행할 경우 치료 효과를 더 더욱 배가시킬 수 있습니다.</p>
                 </div>
               </div>
@@ -79,7 +79,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">보호 · 고정</strong>
                 <div class="sp-program-desc">
-                  <p>움직여도 되는지, 보호가 필요한지 확인합니다.<br> 손상 정도에 따라 보조기 · 고정 등을 사용할 수 있습니다.</p>
+                  <p>움직여도 되는지, 보호가 필요한지 확인합니다.<br> 손상 정도에 따라 보조기·고정 등을 사용할 수 있습니다.</p>
                 </div>
               </div>
             </div>
@@ -88,7 +88,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">운동 · 재활치료</strong>
                 <div class="sp-program-desc">
-                  <p>다시 움직이고 싶다면, 현재 움직임부터 확인합니다.<br> 손상 이후 나타나는 기능 제한과 회복 단계를 살펴보고 재활치료를 시행합니다.</p>
+                  <p>다시 움직이고 싶다면, 현재 움직임부터 확인합니다.<br> 손상 이후 나타나는 기능 제한과 회복 단계를 살펴보고 <br class="tablet"/>재활치료를 시행합니다.</p>
                 </div>
               </div>
             </div>

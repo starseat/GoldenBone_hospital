@@ -581,7 +581,7 @@
     requestUpdate();
   }
 
-  document.querySelectorAll(".sp-symptom-list, .sp-check-list").forEach(motionList);
+  document.querySelectorAll(".sp-symptom-list, .sp-check-list, .tr-symptom-list").forEach(motionList);
 })();
 //리스트 순차 등장 끝
 
@@ -663,6 +663,7 @@
   var tab = wrap.querySelector(".sp-program-tab");
   if (!tab) return;
 
+  // 터치는 브라우저 기본 스크롤(관성 포함)을 그대로 쓰고, 아래 끌기는 마우스에서만 동작
   var mobileQuery = window.matchMedia("(max-width: 767px)");
   var dragging = false;
   var moved = false;
@@ -687,9 +688,9 @@
   }
 
   tab.addEventListener("pointerdown", function (e) {
-    if (!mobileQuery.matches || !e.isPrimary || e.button > 0) return;
-    dragging = true;
     moved = false;
+    if (e.pointerType !== "mouse" || !mobileQuery.matches || e.button > 0) return;
+    dragging = true;
     startX = e.clientX;
     startScroll = tab.scrollLeft;
     tab.classList.add("is-dragging");
@@ -787,34 +788,39 @@
   var btns = document.querySelectorAll(".gt-year-btn");
   if (!btns.length) return;
 
+  // 높이·아래 여백·투명도를 함께 움직임 (여백이 남으면 닫힐 때 끝에서 뚝 끊김)
   function slideList(list, open) {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var token = (Number(list.dataset.motion) || 0) + 1;
-    list.dataset.motion = String(token);
+    var closed = { height: "0px", paddingBottom: "0px", opacity: 0 };
+    var from = closed;
 
-    var wasHidden = list.hidden;
-    var from = wasHidden ? 0 : list.getBoundingClientRect().height;
+    if (!list.hidden) {
+      var now = window.getComputedStyle(list);
+      from = { height: now.height, paddingBottom: now.paddingBottom, opacity: now.opacity };
+    }
     list.getAnimations().forEach(function (anim) {
       anim.cancel();
     });
 
     list.hidden = false;
+    var full = window.getComputedStyle(list);
+    var to = open ? { height: full.height, paddingBottom: full.paddingBottom, opacity: 1 } : closed;
+
+    // 아래쪽 기준으로 붙여서 회색 박스 하단이 잘리지 않고 버튼 밑으로 접힘
     list.style.overflow = "hidden";
-    list.style.height = "auto";
-    var full = list.scrollHeight;
-    list.style.height = from + "px";
-    list.getBoundingClientRect();
+    list.style.justifyContent = "flex-end";
 
-    var anim = list.animate(
-      [{ height: from + "px" }, { height: (open ? full : 0) + "px" }],
-      { duration: reduced ? 0 : 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-    );
+    var anim = list.animate([from, to], {
+      duration: reduced ? 0 : 420,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      fill: "forwards"
+    });
 
+    // 도중에 다시 누르면 cancel되어 onfinish는 실행되지 않음
     anim.onfinish = function () {
-      if (list.dataset.motion !== String(token)) return;
-      list.style.height = "";
-      list.style.overflow = "";
       list.hidden = !open;
+      list.style.overflow = "";
+      list.style.justifyContent = "";
       anim.cancel();
     };
   }
@@ -925,10 +931,16 @@
   var active = total;   // 선택 영역(파란 카드)에 있는 카드 번호
   var step = 0;         // 카드 한 칸 이동 거리 (기본 카드 너비 + 간격)
   var drag = 0;         // 드래그 중 이동량
+  var SWIPE_MIN = 8;    // 터치로 이만큼(px)만 밀어도 다음 카드로 이동
   var startX = 0;
+  var startY = 0;
+  var swipe = 0;        // 터치로 민 거리
+  var base = 0;         // 이동 애니메이션 중에 터치했을 때 남아 있던 거리
+  var pointerId = null;
   var isDown = false;
   var moved = false;
   var resetTimer = null;
+  var sliderWidth = 0;
   var wheelSum = 0;
   var wheelLock = false;
 
@@ -962,35 +974,72 @@
     track.classList.remove("is-reset");
   }
 
-  function go(i) {
-    setActive(i);
-    drag = 0;
-    render(true);
+  // 이동이 끝난 뒤에 원본 카드로 옮기기
+  function settle() {
     clearTimeout(resetTimer);
     resetTimer = setTimeout(function () {
       if (!isDown) normalize();
     }, 550);
   }
 
-  // 드래그(마우스·터치)로 좌우 이동, 반 칸 넘으면 선택 카드 변경
+  function go(i) {
+    setActive(i);
+    drag = 0;
+    render(true);
+    settle();
+  }
+
+  // 화면에 지금 보이는 위치와 선택 카드 위치의 차이
+  function remain() {
+    var matrix = getComputedStyle(track).transform.match(/matrix\(([^)]+)\)/);
+    return matrix ? parseFloat(matrix[1].split(",")[4]) + active * step : 0;
+  }
+
+  // 마우스: 끄는 만큼 이동, 반 칸 넘으면 선택 카드 변경 / 터치: 살짝만 밀어도 한 번에 한 칸
   slider.addEventListener("pointerdown", function (e) {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
     isDown = true;
     moved = false;
+    pointerId = e.pointerId;
     startX = e.clientX;
-    drag = 0;
+    startY = e.clientY;
+    swipe = 0;
     clearTimeout(resetTimer);
-    normalize();
+    // 터치는 이어 붙인 카드가 모자랄 때만 옮기기 (연속으로 밀 때 이동이 끊기지 않게)
+    var view = Math.ceil(window.innerWidth / step) + 1;
+    if (e.pointerType === "mouse") {
+      normalize();
+    } else if (active < 2 || active > cards.length - view) {
+      drag = remain();
+      normalize();
+      drag = 0;
+      render(true);
+    }
   });
 
   slider.addEventListener("pointermove", function (e) {
-    if (!isDown) return;
+    if (!isDown || e.pointerId !== pointerId) return;
+    var isMouse = e.pointerType === "mouse";
     var dx = e.clientX - startX;
     if (!moved) {
-      if (Math.abs(dx) < 6) return;
+      var dy = Math.abs(e.clientY - startY);
+      if (!isMouse && dy >= SWIPE_MIN && dy > Math.abs(dx)) {
+        // 세로로 밀면 화면 스크롤이므로 카드는 그대로
+        isDown = false;
+        settle();
+        return;
+      }
+      if (Math.abs(dx) < (isMouse ? 6 : SWIPE_MIN)) return;
       moved = true;
+      base = isMouse ? 0 : remain();
       slider.classList.add("is-dragging");
       slider.setPointerCapture(e.pointerId);
+    }
+    if (!isMouse) {
+      swipe = Math.max(-step, Math.min(step, dx));
+      drag = base + swipe;
+      render(false);
+      return;
     }
     drag = dx;
     while (drag < -step / 2) {
@@ -1007,11 +1056,18 @@
     render(false);
   });
 
-  function release() {
-    if (!isDown) return;
+  function release(e) {
+    if (!isDown || e.pointerId !== pointerId) return;
     isDown = false;
     slider.classList.remove("is-dragging");
-    if (moved) go(active);
+    if (!moved) {
+      settle();
+      return;
+    }
+    // 터치는 민 방향으로 한 칸, 처음 자리로 되돌아왔으면 그대로
+    var move = 0;
+    if (e.pointerType !== "mouse" && Math.abs(swipe) >= SWIPE_MIN) move = swipe < 0 ? 1 : -1;
+    go(active + move);
   }
   slider.addEventListener("pointerup", release);
   slider.addEventListener("pointercancel", release);
@@ -1043,7 +1099,10 @@
   }, { passive: false });
 
   // 크기 바뀌면(탭 전환 포함) 한 칸 거리 다시 계산 (해상도 바뀔 때 크기 전환 애니메이션은 끄고 재기)
+  // 모바일 주소창이 접히고 펴질 때처럼 너비가 그대로면 건너뛰기
   window.addEventListener("resize", function () {
+    if (slider.offsetWidth === sliderWidth) return;
+    sliderWidth = slider.offsetWidth;
     track.classList.add("is-reset");
     measure();
     render(false);

@@ -21,7 +21,7 @@
           <h3 class="ft-info-tit">진료예약 · 소식</h3>
           <ul class="ft-info-links">
             <li class="naver">
-              <a href="#" target="_blank" title="새 창 열림">
+              <a href="https://m.booking.naver.com/booking/16/bizes/1731960" target="_blank" title="새 창 열림">
                 <img class="ico" src="img/ico_naver.svg" alt="">
                 <span class="txt"><strong>네이버 예약</strong><em>간편하게 진료 예약하기</em></span>
                 <img class="arrow" src="img/icon_arrow0301.svg" alt="">
@@ -36,7 +36,7 @@
               </a>
             </li>
             <li class="insta">
-              <a href="#" target="_blank" title="새 창 열림">
+              <a href="https://www.instagram.com/goldenbone_official/" target="_blank" title="새 창 열림">
                 <img class="ico" src="img/ico_instagram.png" alt="">
                 <span class="txt"><strong>인스타그램</strong><em>병원 소식과 건강정보</em></span>
                 <img class="arrow" src="img/icon_arrow0301.svg" alt="">
@@ -44,7 +44,7 @@
               </a>
             </li>
             <li class="blog">
-              <a href="#" target="_blank" title="새 창 열림">
+              <a href="https://blog.naver.com/goldenbone_os" target="_blank" title="새 창 열림">
                 <img class="ico" src="img/ico_blog.svg" alt="">
                 <span class="txt"><strong>네이버 블로그</strong><em>진료 안내와 건강정보</em></span>
                 <img class="arrow" src="img/icon_arrow0301.svg" alt="">

@@ -19,7 +19,11 @@
             <h3 class="sec-tit">교통사고 이후,<br class="pc"> 몸이 보내는<br class="tm"> 신호를 지나치지 않도록</h3>
             <p class="tr-intro-desc">교통사고 이후 목·허리·어깨·관절에 뒤늦은 통증이나 움직임의 불편함이<br class="ta"> 나타날 수 있습니다.<br class="pc"> 지금의 몸 상태부터 확인합니다.</p>
           </div>
-          <div class="tr-intro-img"><img src="img/traffic_intro_car.png" alt=""></div>
+          <picture class="tr-intro-img">
+            <source media="(max-width: 767px)" srcset="img/m/sub8_01.jpg">
+            <source media="(max-width: 1464px)" srcset="img/t/sub8_01.jpg">
+            <img src="img/pc/sub8_01.jpg" alt="">
+          </picture>
         </div>
       </section>
     
@@ -47,7 +51,7 @@
             <li>
               <div class="tr-process-img"><span class="num">1</span><img src="img/traffic_process01.jpg" alt="의사가 환자의 증상을 기록하는 모습"></div>
               <strong class="tr-process-tit">증상 확인</strong>
-              <p class="tr-process-desc">사고 경위와 불편한 부위 확인</p>
+              <p class="tr-process-desc">사고 경위와 불편한 부위를 확인합니다.</p>
             </li>
             <li>
               <div class="tr-process-img"><span class="num">2</span><img src="img/traffic_process02.jpg" alt="목 부위를 진찰하는 모습"></div>

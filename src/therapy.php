@@ -167,12 +167,12 @@
                     <li>체중 및 체지방 관련 상담 / 사용 약제와 치료 적응증 확인</li>
                   </ul>
                   <strong class="sp-program-sub">백옥주사</strong>
-                  <ul class="sp-program-dot">
+                  <ul class="sp-program-dot sp-program-line">
                     <li>글루타티온 등 실제 사용 성분 안내</li>
                     <li>피부 관련 관심사항 및 주의사항 상담</li>
                   </ul>
                   <strong class="sp-program-sub">신데렐라주사</strong>
-                  <ul class="sp-program-dot">
+                  <ul class="sp-program-dot sp-program-line">
                     <li>실제 사용 성분과 특성 안내</li>
                     <li>영양상태 및 투여 시 주의사항 확인</li>
                   </ul>

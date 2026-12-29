@@ -54,7 +54,7 @@
               <div class="pd-program-img"><img src="img/pediatric_program01.jpg" alt="다리를 진찰받는 아이의 모습"></div>
               <div class="pd-program-info">
                 <strong class="pd-program-tit">성장 상태 상담</strong>
-                <p class="pd-program-desc">연령 · 성장 경과 확인</p>
+                <p class="pd-program-desc">연령·성장 경과 확인</p>
               </div>
             </li>
             <li>
@@ -75,7 +75,7 @@
               <div class="pd-program-img"><img src="img/pediatric_program04.jpg" alt="무릎을 진찰받는 모습"></div>
               <div class="pd-program-info">
                 <strong class="pd-program-tit">성장기 통증 · 스포츠손상</strong>
-                <p class="pd-program-desc">반복 통증 · 운동 외상 진료</p>
+                <p class="pd-program-desc">반복 통증·운동 외상 진료</p>
               </div>
             </li>
             <li>

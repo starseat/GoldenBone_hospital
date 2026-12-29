@@ -46,7 +46,7 @@
     <!--주요진료분야-->
     <section class="clinic-wrap">
       <div class="clinic-inner">
-        <p class="clinic-eyebrow">GOLDEN BONE CLINIC</p>
+        <p class="doctor-eyebrow">GOLDEN BONE CLINIC</p>
         <h2 class="clinic-heading">주요 진료 분야</h2>
         <ul class="clinic-list">
           <li>

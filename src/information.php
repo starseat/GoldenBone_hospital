@@ -573,12 +573,12 @@
                     </li>
                     <li class="ci-card">
                       <strong class="ci-card-tit">체외충격파</strong>
-                      <p class="ci-card-txt">몸 밖에서 고에너지 충격파를 전달하는 치료입니다. 일부 근골격계 질환에 적용할 수 있으며 개인 상태에 따라 결정합니다.</p>
+                      <p class="ci-card-txt">근육·힘줄 관련 질환에서 고려하는 비수술 치료입니다. 체외에서 발생한 충격파 에너지를 치료 부위에 전달하는 방법입니다.</p>
                       <div class="ci-card-img"><img src="img/info_equip06.png" alt="체외충격파 장비"></div>
                     </li>
                     <li class="ci-card">
                       <strong class="ci-card-tit">신장분사 치료</strong>
-                      <p class="ci-card-txt">통증 부위에 극저온 가스를 분사하는 치료입니다. 혈관을 수축시키고 통증 유발 신경 섬유의 작용을 차단하여 염증과 통증을 완화시킵니다.</p>
+                      <p class="ci-card-txt">치료 부위에 냉각 물질을 분사합니다. 근골격계 손상과 통증 치료 과정에서 환자 상태에 따라 활용합니다.</p>
                       <div class="ci-card-img"><img src="img/info_equip07.png" alt="신장분사 치료 장비"></div>
                     </li>
                     <li class="ci-card">
