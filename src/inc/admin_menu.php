@@ -9,7 +9,7 @@
         <p class="mng-label">관리자</p>
         <ul class="mng-util">
           <li><a href="<?= $base ?? '' ?>index.php">홈페이지</a></li>
-          <li><a href="<?= $base ?? '' ?>notice.php">공지 사항</a></li>
+          <li><a href="<?= $base ?? '' ?>notice.php">공지사항</a></li>
           <li><a class="logout-open" href="#logoutPop">로그아웃</a></li>
         </ul>
       </div>

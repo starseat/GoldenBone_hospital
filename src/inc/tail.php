@@ -10,5 +10,8 @@ $page_scripts = $page_scripts ?? [];
 <?php foreach ($page_scripts as $script): ?>
     <script src="<?= htmlspecialchars($script, ENT_QUOTES, 'UTF-8') ?>"></script>
 <?php endforeach; ?>
+<?php if (!empty($flash_message)): ?>
+    <script>window.addEventListener("load", function () { setTimeout(function () { alert(<?= json_encode($flash_message, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>); }, 50); });</script>
+<?php endif; ?>
   </body>
 </html>

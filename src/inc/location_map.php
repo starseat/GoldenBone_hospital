@@ -1,7 +1,12 @@
-<?php /* 오시는 길 지도 (메인, 병원 소개 공통) : 누르면 네이버 지도 */ ?>
-    <link rel="stylesheet" href="css/location_map.css" />
+<?php
+/* 오시는 길 네이버 지도 (메인, 병원 소개 공통). 마커를 누르면 네이버 지도 새 창
+ * Client ID 는 브라우저에 전달되는 값. 콘솔의 Web 서비스 URL 에 등록한 도메인에서만 동작
+ * Client Secret 은 여기에 넣지 않음 */
+$naver_map_client_id = 'jbhnidw845';
+$naver_map_link = 'https://naver.me/xJcjfEgp';
+?>
+    <link rel="stylesheet" href="css/location_map.css?v=2" />
               <div class="location-map">
-                <a id="locationMap" class="location-canvas" href="https://naver.me/xJcjfEgp" target="_blank" rel="noopener" title="새 창 열림">
-                  <img src="img/goldenbone_map.png" alt="황금본정형외과의원 위치 지도 (네이버 지도에서 보기)">
-                </a>
+                <div id="naverMap" class="location-canvas" data-key="<?= $naver_map_client_id ?>" data-link="<?= $naver_map_link ?>"></div>
+                <script src="js/location_map.js?v=2" defer></script>
               </div>

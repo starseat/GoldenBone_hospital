@@ -1,6 +1,7 @@
 /* 게시글 보기 : 에디터에서 보던 모습에 맞춤 */
 .nt-view-body {text-align: left;word-break: break-word;}
 .nt-view-body img {width: auto;max-width: 100%;height: auto !important;margin: 0;}
+.nt-view-body [style*="text-align: center"] img {display: inline-block;}
 .nt-view-body b, .nt-view-body strong {font-weight: 700;}
 .nt-view-body u {text-decoration: underline;}
 .nt-view-body a {color: #0062a6;text-decoration: underline;}
@@ -9,3 +10,7 @@
 .notice-view-buttons .mng-edit, .notice-view-buttons .mng-delete {width: 177px;height: 48px;font-family: inherit;font-size: 20px;font-weight: 500;line-height: 24px;border-radius: 24px;}
 /* 관리자 보기 화면은 오른쪽 정렬 */
 .mng-box .notice-view-buttons {justify-content: flex-end;}
+/* 공개 게시물 보기의 수정하기 버튼은 PC 에서만 (태블릿·모바일 기준은 style.css 의 1464px) */
+@media (max-width: 1464px) {.nt-view .notice-view-buttons .mng-edit {display: none;}}
+/* 공지가 아닌 글의 번호 배지 */
+.nt-view-mark .nt-view-num {background: #a07c4f;}

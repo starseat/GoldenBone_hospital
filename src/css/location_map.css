@@ -1,5 +1,2 @@
-/* 오시는 길 지도 이미지. 영역이 잘려도 병원 표시(가로 63.6%, 세로 47%)가 보이도록 */
+/* 오시는 길 네이버 지도 영역. 지도 조각도 img 이므로 img 에 스타일을 주지 않음 */
 .location-map .location-canvas {display: block;height: 100%;}
-.location-map .location-canvas img {width: 100%;height: 100%;object-fit: cover;object-position: 63.6% 47%;}
-/* 메인은 지도 영역이 작아 병원 주변만 확대해 가운데에 표시 */
-.location-wrap .location-map .location-canvas img {transform-origin: 63.6% 47%;transform: translate(-13.6%, 3%) scale(3);}

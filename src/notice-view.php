@@ -7,6 +7,19 @@ if (!$notice) {
 }
 ?>
 <?php require __DIR__ . '/inc/menu.php'; ?>
+<?php
+// 공지가 아닌 글에 표시할 번호 : 목록(notice.php)의 번호와 같음 (오래된 글이 1번)
+if ($notice['marked'] !== '1') {
+    try {
+        $stmt = mysqli_prepare($conn, 'SELECT COUNT(*) FROM notice WHERE deleted_at IS NULL AND (created_at < ? OR (created_at = ? AND seq <= ?))');
+        mysqli_stmt_bind_param($stmt, 'ssi', $notice['created_at'], $notice['created_at'], $notice['seq']);
+        mysqli_stmt_execute($stmt);
+        $notice_num = (int) mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
+    } catch (mysqli_sql_exception $e) {
+        db_error($e);
+    }
+}
+?>
     <link rel="stylesheet" href="css/notice_view.css" />
 
     <main id="container">

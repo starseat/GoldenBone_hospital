@@ -3,6 +3,9 @@
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
+// 로그인·로그아웃 알림은 한 번만 표시 (tail.php 에서 출력)
+$flash_message = $_SESSION['flash_message'] ?? '';
+unset($_SESSION['flash_message']);
 ?>
 <!DOCTYPE html>
 <html lang="ko">

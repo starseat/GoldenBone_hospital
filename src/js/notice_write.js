@@ -6,6 +6,8 @@ $(function () {
   var $content = $("#noticeContent");
   var form = document.getElementById("noticeForm");
   var submit = form.querySelector(".mng-submit");
+  var isNew = !Number(form.elements.seq.value);
+  if (isNew) form.classList.add("is-new"); // 새 글만 기본 가운데 정렬
 
   function insertImage(file) {
     var reader = new FileReader();
@@ -54,6 +56,8 @@ $(function () {
     e.preventDefault();
     var data = new FormData(form);
     var html = $content.summernote("isEmpty") ? "" : $content.summernote("code");
+    // 보기 화면에서도 가운데로 보이도록 새 글은 정렬을 본문에 함께 저장
+    if (isNew && html) html = '<div style="text-align: center;">' + html + "</div>";
     data.set("content", html);
     if (new Blob([html]).size > MAX_BYTES) {
       alert("사진 용량이 너무 큽니다. 사진 수를 줄여 주세요.");

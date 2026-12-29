@@ -53,7 +53,14 @@ function returnPage() {
         return '/index.php';
     }
     $query = isset($url['query']) ? '?' . $url['query'] : '';
-    return htmlspecialchars($path . $query, ENT_QUOTES, 'UTF-8');
+    return $path . $query;
+}
+
+// 주소창에 common/ 이 남지 않게 바로 이동시키고, 알림은 이동한 화면에서 표시 (inc/head.php, inc/tail.php)
+function redirectWithAlert($url, $message) {
+    $_SESSION['flash_message'] = $message;
+    header('Location: ' . $url, true, 303);
+    exit;
 }
 
 function uuidgen() {

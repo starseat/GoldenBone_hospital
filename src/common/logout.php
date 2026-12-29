@@ -13,7 +13,9 @@ session_destroy();
 
 // echo json_encode(1, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);
 
-echo ("<script>alert('로그아웃되었습니다.');</script>");
-echo ('<meta http-equiv="refresh" content="0; url=' . returnPage() . '" />');
+// 알림을 전달할 새 세션
+session_start();
+session_regenerate_id(true);
+redirectWithAlert(returnPage(), '로그아웃되었습니다.');
 
 ?>

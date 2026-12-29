@@ -7,8 +7,8 @@ include('./common.php');
 
 header('Content-Type: text/html; charset=UTF-8');
 
-$login_id = mysqli_real_escape_string($conn, $_POST['login_id']);
-$login_pw = mysqli_real_escape_string($conn, $_POST['login_pw']);
+$login_id = mysqli_real_escape_string($conn, $_POST['login_id'] ?? '');
+$login_pw = mysqli_real_escape_string($conn, $_POST['login_pw'] ?? '');
 
 $sql  = "SELECT ";
 $sql .= "seq, user_id, name, member_type, password ";
@@ -23,22 +23,16 @@ try {
 $user_count = mysqli_num_rows($result);
 
 if ($user_count == 0) {
-    echo ("<script>alert('아이디가 존재하지 않습니다.');</script>");
-    echo ('<meta http-equiv="refresh" content="0 url=/index.php" />');
     mysqli_close($conn);
-    flush();
-    exit;
+    redirectWithAlert(returnPage(), '아이디가 존재하지 않습니다.');
 }
 
 $row = mysqli_fetch_array($result);
 //$hashed_password = password_encrypt($login_pw);
 $dbPassword = $row['password'];
 if (password_matches($login_pw, $dbPassword) == 0) {
-    echo ("<script>alert('비밀번호가 잘못되었습니다.');</script>");
-    // echo ('<meta http-equiv="refresh" content="0 url=../login.html" />');
     mysqli_close($conn);
-    flush();
-    exit;
+    redirectWithAlert(returnPage(), '비밀번호가 잘못되었습니다.');
 }
 
 // 세션 고정 공격 방지 : 로그인에 성공하면 세션 ID 를 새로 발급
@@ -57,11 +51,7 @@ $_SESSION['is_login'] = 1;
 
 $result->free();
 mysqli_close($conn);
-flush();
 
-
-
-$login_msg = $row['user_id'] . '님 환영합니다.';
-echo ("<script>alert('" . $login_msg . "');</script>");
-echo ('<meta http-equiv="refresh" content="0; url=' . returnPage() . '" />');
+// 로그인에 성공하면 게시물 관리 목록으로 이동
+redirectWithAlert('/admin/notice.php', $row['user_id'] . '님 환영합니다.');
 ?>
