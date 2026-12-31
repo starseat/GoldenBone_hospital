@@ -26,7 +26,7 @@ if (!$notice) {
             <div class="notice-view-buttons">
               <form action="notice.php"><button class="nt-view-list" type="submit">목록 보기</button></form>
 <?php if (!empty($_SESSION['is_login'])): ?>
-              <a class="mng-edit" href="admin/notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
+              <a class="mng-edit style01" href="admin/notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
 <?php endif; ?>
             </div>
             <?php notice_nav_link($notice_next, 'notice-view.php', 'nt-view-next', '다음 게시글'); ?>

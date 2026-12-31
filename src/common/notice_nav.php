@@ -6,15 +6,15 @@ if ($notice) {
     try {
         // 공지가 아닌 글의 번호 : 목록(notice.php)의 번호와 같음 (오래된 글이 1번)
         if ($notice['marked'] !== '1') {
-            $stmt = mysqli_prepare($conn, 'SELECT COUNT(*) FROM notice WHERE deleted_at IS NULL AND (created_at < ? OR (created_at = ? AND seq <= ?))');
-            mysqli_stmt_bind_param($stmt, 'ssi', $notice['created_at'], $notice['created_at'], $notice['seq']);
+            $stmt = mysqli_prepare($conn, "SELECT COUNT(*) FROM notice WHERE deleted_at IS NULL AND marked = '0' AND seq <= ?");
+            mysqli_stmt_bind_param($stmt, 'i', $notice['seq']);
             mysqli_stmt_execute($stmt);
             $notice_num = (int) mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
         }
         // 이전 게시글 = 목록에서 아래(오래된) 글, 다음 게시글 = 위(최신) 글. 없으면 null
         foreach (['notice_prev' => ['<', 'DESC'], 'notice_next' => ['>', 'ASC']] as $name => [$op, $dir]) {
-            $stmt = mysqli_prepare($conn, "SELECT seq FROM notice WHERE deleted_at IS NULL AND (created_at $op ? OR (created_at = ? AND seq $op ?)) ORDER BY created_at $dir, seq $dir LIMIT 1");
-            mysqli_stmt_bind_param($stmt, 'ssi', $notice['created_at'], $notice['created_at'], $notice['seq']);
+            $stmt = mysqli_prepare($conn, "SELECT seq FROM notice WHERE deleted_at IS NULL AND seq $op ? ORDER BY seq $dir LIMIT 1");
+            mysqli_stmt_bind_param($stmt, 'i', $notice['seq']);
             mysqli_stmt_execute($stmt);
             $$name = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         }

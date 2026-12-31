@@ -57,21 +57,16 @@ require __DIR__ . '/common/notice_list.php';
                     <button class="nt-search-btn" type="submit"><span class="blind">검색</span></button>
                   </form>
                 </div>
-                <!-- 목록: 상단 고정(marked = 1) 최대 5개 + 전체 글 10개 -->
-                <ul class="nt-board-list-db"<?= $notice_total || $notice_pinned ? '' : ' hidden' ?>>
-<?php foreach ($notice_pinned as $row): ?>
-                  <li>
-                    <a class="nt-board-link" href="notice-view.php?seq=<?= (int) $row['seq'] ?>">
-                      <span class="nt-board-badge">공지</span>
-                      <strong class="nt-board-tit"><?= htmlspecialchars((string) $row['title'], ENT_QUOTES, 'UTF-8') ?></strong>
-                      <span class="nt-board-date"><?= date('Y.m.d', strtotime($row['created_at'])) ?></span>
-                    </a>
-                  </li>
-<?php endforeach; ?>
+                <!-- 목록: 한 페이지 10개. 상단 공지(marked = 1)는 1페이지 앞쪽에만 -->
+                <ul class="nt-board-list-db"<?= $notice_posts ? '' : ' hidden' ?>>
 <?php foreach ($notice_posts as $i => $row): ?>
                   <li>
                     <a class="nt-board-link" href="notice-view.php?seq=<?= (int) $row['seq'] ?>">
-                      <span class="nt-board-num"><?= $notice_total - ($notice_page - 1) * NOTICE_PER_PAGE - $i ?></span>
+<?php if ($row['marked'] === '1'): ?>
+                      <span class="nt-board-badge">공지</span>
+<?php else: ?>
+                      <span class="nt-board-num"><?= sprintf('%02d', $notice_list_total - ($notice_page - 1) * NOTICE_PER_PAGE - $i) ?></span>
+<?php endif; ?>
                       <strong class="nt-board-tit"><?= htmlspecialchars((string) $row['title'], ENT_QUOTES, 'UTF-8') ?></strong>
                       <span class="nt-board-date"><?= date('Y.m.d', strtotime($row['created_at'])) ?></span>
                     </a>

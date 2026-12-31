@@ -99,8 +99,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">C-ARM 신경 · 관절 주사치료</strong>
                 <div class="sp-program-desc">
-                  <p>컴퓨터 영상을 이용한 정밀 주사시술을 뼈와 관절 등을 움직이는 X-ray를 통해 실시간으로 Full HD 화면으로 출력하면 병변의 정확한 위치확인이 가능해집니다.</p>
-                  <p>뿐만 아니라 머리카락처럼 가느다란 신경도 찾을 수 있어 정확도가 높은 효과적인 주사시술이 가능합니다.</p>
+                  <p>컴퓨터 영상을 이용한 정밀 주사시술을 뼈와 관절 등을 움직이는 <br class="mobile"/>X-ray를 통해 실시간으로 Full HD 화면으로 출력하면 병변의 <br class="mobile"/>정확한 위치확인이 가능해집니다.</p>
+                  <p>뿐만 아니라 머리카락처럼 가느다란 신경도 찾을 수 있어 정확도가 <br class="mobile"/>높은 효과적인 주사시술이 가능합니다.</p>
                 </div>
               </div>
             </div>
@@ -109,8 +109,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">PDRN(DNA) 주사</strong>
                 <div class="sp-program-desc">
-                  <p>단순 통증 완화를 넘어 손상된 세포의 재생을 직접 촉진하는 주사 치료 방식으로 고농도 포도당, DNA성분을 주입해 약해진 힘줄과 인대를 스스로 자라나게 하는 근본적 치료입니다.</p>
-                  <p>인대 강화 및 척추 관절 불안정성을 제거할 수 있으며, 반복시술에도 부작용 걱정이 없는 안전한 치료 방식입니다.</p>
+                  <p>단순 통증 완화를 넘어 손상된 세포의 재생을 직접 촉진하는 주사 치료 <br class="mobile"/>방식으로 고농도 포도당, DNA성분을 주입해 약해진 힘줄과 인대를 <br class="mobile"/>스스로 자라나게 하는 근본적 치료입니다.</p>
+                  <p>인대 강화 및 척추 관절 불안정성을 제거할 수 있으며, 반복시술에도 <br class="mobile"/>부작용 걱정이 없는 안전한 치료 방식입니다.</p>
                 </div>
               </div>
             </div>
@@ -119,8 +119,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">초음파 유도하 관절 · 힘줄 주사치료</strong>
                 <div class="sp-program-desc">
-                  <p>초음파 가이드 정밀 주사 (USG-guided Injection)는 초음파 영상을 보면서 약물을 표적 부위에 정밀하게 주입하는 시술입니다.</p>
-                  <p>무영상 주사 (blind injection) 대비 표적 정확도와 안전성이 향상되며, 관절/건/근막/신경 주위 통증의 1차 비수술 옵션으로 자리하고 있습니다.</p>
+                  <p>초음파 가이드 정밀 주사 (USG-guided Injection)는 초음파 영상을 <br class="mobile"/>보면서 약물을 표적 부위에 정밀하게 주입하는 시술입니다.</p>
+                  <p>무영상 주사 (blind injection) 대비 표적 정확도와 안전성이 향상되며, <br class="mobile"/>관절/건/근막/신경 주위 통증의 1차 비수술 옵션으로 자리하고 있습니다.</p>
                 </div>
               </div>
             </div>
@@ -128,7 +128,7 @@
               <div class="sp-program-img"><img src="img/spine_program04.jpg" alt="다리에 체외충격파치료를 하는 모습"></div>
               <div class="sp-program-info">
                 <strong class="sp-program-tit">체외충격파치료</strong>
-                <div class="sp-program-desc">
+                 <div class="sp-program-desc">
                   <p>강력한 에너지를 활용한 신속한 세포 재생이 특징인 체외충격파치료는 <br class="mobile"/>몸 밖에서 고에너지 충격파를 전달해 혈관 재형성을 유도하고 미세 세포 <br class="mobile"/>상처를 자극하여 자연 치유를 돕는 첨단 치료입니다.</p>
                 </div>
               </div>
@@ -138,7 +138,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">견인치료</strong>
                 <div class="sp-program-desc">
-                  <p>견인기계를 이용하여 척추관절을 일정하게 당겨 <br/>디스크에 가해지는 압력을 줄여주는 비수술적 치료방법입니다.</p>
+                  <p>견인기계를 이용하여 척추관절을 일정하게 당겨 <br class="mobile"/>디스크에 가해지는 압력을 줄여주는 비수술적 치료방법입니다.</p>
                 </div>
               </div>
             </div>
@@ -147,8 +147,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">도수치료</strong>
                 <div class="sp-program-desc">
-                  <p>치료사의 손과 도구를 이용하여 주사나 약물 없이 통증의 원인을 정확히 찾아내어 근육과 관절을 치료하는 방법입니다.</p>
-                  <p>골격과 근육을 바로잡고, 문제를 해결하는 방식의 치료법으로 전문적인 기술을 이용하기 때문에 통증 완화 및 체형을 교정하는 물리치료의 한 종류입니다.</p>
+                  <p>치료사의 손과 도구를 이용하여 주사나 약물 없이 통증의 원인을 정확히 <br class="mobile"/>찾아내어 근육과 관절을 치료하는 방법입니다.</p>
+                  <p>골격과 근육을 바로잡고, 문제를 해결하는 방식의 치료법으로 전문적인 <br class="mobile"/>기술을 이용하기 때문에 통증 완화 및 체형을 교정하는 물리치료의 <br class="tablet"/>한 종류입니다.</p>
                 </div>
               </div>
             </div>
@@ -156,8 +156,8 @@
               <div class="sp-program-img"><img src="img/spine_program07.jpg" alt="아령을 들고 재활운동을 하는 모습"></div>
               <div class="sp-program-info">
                 <strong class="sp-program-tit">운동 · 체형재활</strong>
-                <div class="sp-program-desc">
-                  <p>내 몸이 어떻게 움직이는지부터 확인합니다. <br/>움직임과 기능의 불편함을 살펴보고 필요한 경우 <br class="pc"/>운동 · 재활치료를 안내합니다.</p>
+                 <div class="sp-program-desc">
+                  <p>내 몸이 어떻게 움직이는지부터 확인합니다. <br />움직임과 기능의 불편함을 살펴보고 필요한 경우 <br class="tablet"/>운동 · 재활치료를 안내합니다.</p>
                 </div>
               </div>
             </div>

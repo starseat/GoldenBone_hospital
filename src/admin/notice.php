@@ -26,11 +26,8 @@
             </tr>
           </thead>
           <tbody>
-<?php foreach ($notice_pinned as $row): ?>
-<?php $no = '<span class="mng-badge">공지</span>'; require __DIR__ . '/../inc/admin_notice_row.php'; ?>
-<?php endforeach; ?>
 <?php foreach ($notice_posts as $i => $row): ?>
-<?php $no = $notice_total - ($notice_page - 1) * NOTICE_PER_PAGE - $i; require __DIR__ . '/../inc/admin_notice_row.php'; ?>
+<?php $no = $row['marked'] === '1' ? '<span class="mng-badge">공지</span>' : sprintf('%02d', $notice_total - ($notice_page - 1) * NOTICE_PER_PAGE - $i); require __DIR__ . '/../inc/admin_notice_row.php'; ?>
 <?php endforeach; ?>
 <?php if (!$notice_total): ?>
               <tr><td colspan="4">게시물이 없습니다</td></tr>

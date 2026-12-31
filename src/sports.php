@@ -69,7 +69,7 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">이온삼투치료</strong>
                 <div class="sp-program-desc">
-                  <p>전기 자극을 이용해 특정 약물의 이온을 <br class="tablet"/>피부를 통해 원하는 부위에 효과적으로 침투시키는 치료법입니다.</p>
+                  <p>전기 자극을 이용해 특정 약물의 이온을 <br class="mobile"/>피부를 통해 원하는 부위에 효과적으로 침투시키는 치료법입니다.</p>
                   <p>신장분사 치료와 병행할 경우 치료 효과를 더 더욱 배가시킬 수 있습니다.</p>
                 </div>
               </div>

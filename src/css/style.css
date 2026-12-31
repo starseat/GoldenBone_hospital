@@ -110,7 +110,7 @@ body.menu-lock {overflow: hidden;}
 /* 오시는길 */
 .location-wrap {background: #fff;padding: 136px 0;}
 .location-inner {display: flex;align-items: stretch;gap: 93px;max-width: 1500px;padding: 0 32px;box-sizing: border-box;margin: 0 auto;}
-.location-map {display: block;position: relative;width: 625px;height: 280px;overflow: hidden;background: #e7eef4;}
+.location-map {display: block;position: relative;width: 625px;height:526px;overflow: hidden;background: #e7eef4;}
 .location-body {padding-top:13px;font-weight: 500;}
 .location-canvas {position: absolute;inset: 0;width: 100%;}
 .location-pin {position: absolute;left: 50%;top: 50%;z-index: 2;transform: translate(-50%, -100%);pointer-events: none;}
@@ -442,9 +442,9 @@ body.is-pop {overflow: hidden;}
 .nt-view-body {padding: 80px 0 240px;border-bottom: 2px solid #0062a6;font-size: 26px;line-height: 34px;letter-spacing: -0.52px;text-align: center;}
 .nt-view-body img {width: 1100px;max-width: 100%;margin: 0 auto 78px;}
 .nt-view-nav {display: flex;align-items: center;justify-content: space-between;margin-top: 35px;}
-.nt-view-nav a {position: relative;font-size: 26px;line-height: 34px;letter-spacing: -0.52px;}
+.nt-view-nav a {position: relative;font-size: 20px;line-height: 34px;letter-spacing: -0.52px;}
 .nt-view-nav a::before {content: '';position: absolute;top: 50%;width: 48px;height: 48px;margin-top: -24px;background: no-repeat center / 100% 100%;}
-.nt-view-nav a:hover, .nt-view-nav a:focus-visible {color: #0062a6;}
+/* .nt-view-nav a:hover, .nt-view-nav a:focus-visible {color: #0062a6;} */
 .nt-view-nav a.is-disabled {visibility: hidden;}
 .nt-view-prev {padding-left: 54px;}
 .nt-view-nav .nt-view-prev::before {left: 0;background-image: url('../img/icon_arrow0303.svg');}
@@ -452,7 +452,7 @@ body.is-pop {overflow: hidden;}
 .nt-view-next {padding-right: 54px;}
 .nt-view-nav .nt-view-next::before {right: 0;background-image: url('../img/icon_arrow0301.svg');}
 .nt-view-nav .nt-view-next:hover::before, .nt-view-nav .nt-view-next:focus-visible::before {background-image: url('../img/icon_arrow0302.svg');}
-.nt-view-list {width: 177px;height: 48px;padding: 0;border: 2px solid #eee;border-radius: 24px;background: #fff;font-family: inherit;font-size: 26px;line-height: 34px;letter-spacing: -0.52px;color: #000;cursor: pointer;}
+.nt-view-list {width: 177px;height: 48px;padding: 0;border: 2px solid #eee;border-radius: 24px;background: #fff;font-family: inherit;font-size: 20px;line-height: 34px;letter-spacing: -0.52px;color: #000;cursor: pointer;}
 .nt-view-list:hover, .nt-view-list:focus-visible {border-color: #00325d;background: #00325d;color: #fff;}
 .nt-fee {margin-top: 120px;padding-bottom: 113px;}
 .nt-fee-picture {display: block;overflow: hidden;}
@@ -643,8 +643,15 @@ body.is-pop {overflow: hidden;}
 .mng-control {display: flex;justify-content: center;gap: 8px;}
 .mng-edit, .mng-delete {display: flex;align-items: center;justify-content: center;width: 100px;height: 36px;padding: 0;border: 1.5px solid #0062a6;border-radius: 25px;background: #fff;font-family: inherit;font-size: 22px;line-height: 34px;font-weight: 500;letter-spacing: -0.44px;color: #0062a6;cursor: pointer;}
 .mng-delete {border-color: #ff5353;color: #ff5353;}
-.mng-edit:hover, .mng-edit:focus-visible {background: #0062a6;color: #fff;}
+.mng-edit:focus-visible {background: #0062a6;color: #fff;}
+.mng-edit:hover,
+.mng-edit:focus-visible,
+.mng-control .mng-edit:hover,
+.mng-control .mng-edit:focus-visible{background: #0062a6;color: #fff;}
 .mng-delete:hover, .mng-delete:focus-visible {background: #ff5353;color: #fff;}
+.mng-edit.style01,
+.mng-edit.style01:hover,
+.mng-edit.style01:focus-visible{background: #eee;color: #000; border-color:#eee;}
 
 /* 관리자 - 게시물 작성 (mng-wrap/box/top/tit 재사용) */
 .mng-form {padding: 52px 67px 67px 64px;}
@@ -684,6 +691,8 @@ body.is-pop {overflow: hidden;}
   /* 공통: 버튼 눌렀을 때 아웃라인 제거 (태블릿+모바일) */
   button, button:focus, button:focus-visible {outline: none;-webkit-tap-highlight-color: transparent;}
   br.tablet{display: none;}
+  /* 게시물관리 버튼 태블릿 이하 비노출 처리 */
+  .mng-write{display:none !important;}
 
   /* 메뉴 */
   .nt-intro, .nt-board, .nt-view {scroll-margin-top: 72px;}

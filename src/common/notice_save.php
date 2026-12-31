@@ -3,6 +3,7 @@
 require __DIR__ . '/login_check.php';
 require __DIR__ . '/db_conn.php';
 require __DIR__ . '/html_clean.php';
+require __DIR__ . '/notice_limit.php';
 
 function reply($message = '') {
     header('Content-Type: application/json; charset=utf-8');
@@ -29,11 +30,19 @@ try {
     mysqli_set_charset($conn, 'utf8mb4');
 
     $exists = false;
+    $was_marked = false;
     if ($seq > 0) {
-        $stmt = mysqli_prepare($conn, 'SELECT seq FROM notice WHERE seq = ? AND deleted_at IS NULL');
+        $stmt = mysqli_prepare($conn, 'SELECT marked FROM notice WHERE seq = ? AND deleted_at IS NULL');
         mysqli_stmt_bind_param($stmt, 'i', $seq);
         mysqli_stmt_execute($stmt);
-        $exists = (bool) mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        $current = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        $exists = (bool) $current;
+        $was_marked = $exists && $current['marked'] === '1';
+    }
+
+    // 새로 상단 공지로 설정할 때만 개수 확인 (이미 상단 공지인 글의 수정은 허용)
+    if ($marked === '1' && !$was_marked && notice_marked_count($conn, $seq) >= NOTICE_MARKED_MAX) {
+        reply('상단 공지는 최대 ' . NOTICE_MARKED_MAX . '개까지 설정할 수 있습니다.');
     }
 
     if ($exists) {

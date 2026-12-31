@@ -70,7 +70,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">운동치료</strong>
                 <div class="sp-program-desc">
-                  <p>지금의 움직임과 기능을 살펴봅니다.<br> 관절 움직임과 근육의 기능, 회복 단계를 확인하고 운동·재활치료를 시행합니다.</p>
+                  <p>지금의 움직임과 기능을 살펴봅니다.</p>
+                  <p>관절 움직임과 근육의 기능, 회복 단계를 확인하고 <br class="tablet">운동·재활치료를 시행합니다.</p>
                 </div>
               </div>
             </div>
@@ -79,7 +80,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">체외충격파치료</strong>
                 <div class="sp-program-desc">
-                  <p>근육·힘줄 관련 증상에 따라 고려합니다.<br> 체외충격파 치료는 일부 근골격계 질환에 적용할 수 있으며 개인 상태에 따라 결정합니다.</p>
+                  <p>근육·힘줄 관련 증상에 따라 고려합니다.</p> 
+                  <p>체외충격파 치료는 일부 근골격계 질환에 적용할 수 있으며 <br class="tablet">개인 상태에 따라 결정합니다.</p>
                 </div>
               </div>
             </div>
@@ -88,7 +90,8 @@
               <div class="sp-program-info">
                 <strong class="sp-program-tit">물리치료</strong>
                 <div class="sp-program-desc">
-                  <p>현재 증상에 필요한 치료방법을 적용합니다.<br> 열·전기 등 물리적 방법을 의료진의 판단과 환자 상태에 따라 활용합니다.</p>
+                  <p>현재 증상에 필요한 치료방법을 적용합니다.</p> 
+                  <p>열·전기 등 물리적 방법을 의료진의 판단과 환자 상태에 따라 활용합니다.</p>
                 </div>
               </div>
             </div>

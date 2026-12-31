@@ -127,7 +127,7 @@
                     <li>감기몸살 관련 증상 평가 / 수분 및 영양 공급 필요성 확인</li>
                   </ul>
                   <strong class="sp-program-sub">올인원 해독주사</strong>
-                  <ul class="sp-program-dot">
+                  <ul class="sp-program-dot sp-program-line">
                     <li>사용 성분 및 투여 목적 확인</li>
                     <li>환자의 증상과 건강상태에 따른 상담</li>
                   </ul>
@@ -149,7 +149,7 @@
                     <li>중장년층 건강 관련 상담 / 태반주사제 적응증 및 주의사항 확인</li>
                   </ul>
                   <strong class="sp-program-sub">비타민D 주사</strong>
-                  <ul class="sp-program-dot">
+                  <ul class="sp-program-dot sp-program-line">
                     <li>비타민D 상태 확인 및 보충 상담</li>
                     <li>골감소증·골다공증 관련 진료 연계</li>
                   </ul>

@@ -35,7 +35,7 @@ $(function () {
 
   $content.summernote({
     lang: "ko-KR",
-    height: 500,
+    height: 700,
     placeholder: "내용을 입력하세요.",
     toolbar: [
       ["font", ["bold", "underline", "clear"]],
@@ -45,6 +45,18 @@ $(function () {
       ["insert", ["picture", "link"]],
       ["history", ["undo", "redo"]]
     ],
+    // 이미지 팝업에서 정렬(float) 버튼만 제외. popover 는 통째로 덮어쓰므로 나머지도 함께 지정
+    popover: {
+      image: [
+        ["resize", ["resizeFull", "resizeHalf", "resizeQuarter", "resizeNone"]],
+        ["remove", ["removeMedia"]]
+      ],
+      link: [["link", ["linkDialogShow", "unlink"]]],
+      table: [
+        ["add", ["addRowDown", "addRowUp", "addColLeft", "addColRight"]],
+        ["delete", ["deleteRow", "deleteCol", "deleteTable"]]
+      ]
+    },
     callbacks: {
       onImageUpload: function (files) {
         Array.prototype.forEach.call(files, insertImage);

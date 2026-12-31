@@ -13,7 +13,7 @@
 /* 공개 게시물 보기의 수정하기 버튼은 PC 에서만 (태블릿·모바일 기준은 style.css 의 1464px) */
 @media (max-width: 1464px) {.nt-view .notice-view-buttons .mng-edit {display: none;}}
 /* 공지가 아닌 글의 번호 배지 */
-.nt-view-mark .nt-view-num {background: #a07c4f;}
+.nt-view-mark .nt-view-num {background: #bf9a7b;}
 /* 이전·다음 게시글 사이의 버튼 줄 */
 .nt-view-nav .notice-view-buttons {margin-top: 0;}
-.nt-view-nav .notice-view-buttons .mng-edit:hover, .nt-view-nav .notice-view-buttons .mng-edit:focus-visible {color: #fff;}
+.nt-view-nav .notice-view-buttons .mng-edit:focus-visible {color: #fff;}
