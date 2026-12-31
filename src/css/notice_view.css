@@ -14,3 +14,6 @@
 @media (max-width: 1464px) {.nt-view .notice-view-buttons .mng-edit {display: none;}}
 /* 공지가 아닌 글의 번호 배지 */
 .nt-view-mark .nt-view-num {background: #a07c4f;}
+/* 이전·다음 게시글 사이의 버튼 줄 */
+.nt-view-nav .notice-view-buttons {margin-top: 0;}
+.nt-view-nav .notice-view-buttons .mng-edit:hover, .nt-view-nav .notice-view-buttons .mng-edit:focus-visible {color: #fff;}

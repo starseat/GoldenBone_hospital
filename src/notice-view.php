@@ -1,4 +1,5 @@
 <?php require __DIR__ . '/common/notice_find.php'; ?>
+<?php require __DIR__ . '/common/notice_nav.php'; ?>
 <?php require __DIR__ . '/inc/head.php'; ?>
 <?php
 if (!$notice) {
@@ -7,20 +8,7 @@ if (!$notice) {
 }
 ?>
 <?php require __DIR__ . '/inc/menu.php'; ?>
-<?php
-// 공지가 아닌 글에 표시할 번호 : 목록(notice.php)의 번호와 같음 (오래된 글이 1번)
-if ($notice['marked'] !== '1') {
-    try {
-        $stmt = mysqli_prepare($conn, 'SELECT COUNT(*) FROM notice WHERE deleted_at IS NULL AND (created_at < ? OR (created_at = ? AND seq <= ?))');
-        mysqli_stmt_bind_param($stmt, 'ssi', $notice['created_at'], $notice['created_at'], $notice['seq']);
-        mysqli_stmt_execute($stmt);
-        $notice_num = (int) mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
-    } catch (mysqli_sql_exception $e) {
-        db_error($e);
-    }
-}
-?>
-    <link rel="stylesheet" href="css/notice_view.css" />
+    <link rel="stylesheet" href="css/notice_view.css?v=3" />
 
     <main id="container">
       <section class="sub-visual visual-notice">
@@ -33,11 +21,15 @@ if ($notice['marked'] !== '1') {
       <div class="inner">
         <article class="nt-view">
 <?php require __DIR__ . '/inc/notice_view_body.php'; ?>
-          <div class="notice-view-buttons">
-            <a class="nt-view-list" href="notice.php">목록 보기</a>
+          <div class="nt-view-nav">
+            <?php notice_nav_link($notice_prev, 'notice-view.php', 'nt-view-prev', '이전 게시글'); ?>
+            <div class="notice-view-buttons">
+              <form action="notice.php"><button class="nt-view-list" type="submit">목록 보기</button></form>
 <?php if (!empty($_SESSION['is_login'])): ?>
-            <a class="mng-edit" href="admin/notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
+              <a class="mng-edit" href="admin/notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
 <?php endif; ?>
+            </div>
+            <?php notice_nav_link($notice_next, 'notice-view.php', 'nt-view-next', '다음 게시글'); ?>
           </div>
         </article>
       </div>

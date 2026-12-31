@@ -16,26 +16,22 @@
       zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT }
     });
 
-    var marker = new naver.maps.Marker({
-      position: hospital,
-      map: map,
-      title: "황금본정형외과의원 (네이버 지도에서 보기)"
-    });
-
     function openNaverMap() {
       window.open(canvas.dataset.link, "_blank", "noopener");
     }
 
-    // 마커 위에 병원 이름 표시 (말풍선을 눌러도 네이버 지도)
-    var label = document.createElement("button");
-    label.type = "button";
-    label.textContent = "황금본정형외과의원";
-    label.title = "네이버 지도에서 보기";
-    label.style.cssText = "display:block;padding:8px 12px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;cursor:pointer;";
-    label.addEventListener("click", openNaverMap);
-    new naver.maps.InfoWindow({ content: label }).open(map, marker);
-
-    naver.maps.Event.addListener(marker, "click", openNaverMap);
+    // 기본 마커 대신 병원 말풍선 이미지를 표시. anchor = 이미지 아래 꼬리 끝
+    new naver.maps.Marker({
+      position: hospital,
+      map: map,
+      title: "황금본정형외과의원 (네이버 지도에서 보기)",
+      icon: {
+        content: '<button type="button" style="display:block;padding:0;border:0;background:transparent;cursor:pointer;">' +
+          '<img src="img/map_picker.png" alt="황금본정형외과의원" width="183" height="73" style="display:block;max-width:none;"></button>',
+        size: new naver.maps.Size(183, 73),
+        anchor: new naver.maps.Point(92, 73)
+      }
+    }).addListener("click", openNaverMap);
 
     // 탭 전환, 화면 크기 변경으로 영역 크기가 바뀌면 다시 맞춤
     new ResizeObserver(function () {

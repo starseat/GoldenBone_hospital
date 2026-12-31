@@ -34,7 +34,7 @@ button, button:focus, button:focus-visible {outline: none !important;-webkit-tap
 /* 메뉴 */
 /* 상단 헤더 고정: 공지사항 이동 위치(scroll-margin-top)는 헤더에 가려지지 않게 헤더 높이만큼 띄움 */
 .nt-intro, .nt-board, .nt-view {scroll-margin-top: 110px;}
-.menu-wrap {position: sticky;top: 0;z-index: 100;display: flex;align-items: stretch;justify-content: center;min-height: 110px;background: #fff;border-bottom: 1px solid #eee;}
+.menu-wrap {position: sticky;top: 0;z-index: 102;display: flex;align-items: stretch;justify-content: center;min-height: 110px;background: #fff;border-bottom: 1px solid #eee;}
 .menu-inner {max-width: 1500px;width: 100%;padding: 0 32px;box-sizing: border-box;display: flex;justify-content: space-between;}
 .menu-logo {margin: 0;font-size: inherit;font-weight: inherit;}
 .menu-home {display: flex;align-items: center;gap: 10px;width: 234px;height: 100%;color: #1c1c1c;font-size: 20px;font-weight: 500;letter-spacing: -0.04em;text-decoration: none;white-space: nowrap;}
@@ -60,7 +60,7 @@ body.menu-lock {overflow: hidden;}
 .visual-wrap {position: relative;width: 100%;overflow: hidden;color: #fff;}
 .visual-picture {display: block;}
 .visual-img {display: block;width: 100%;height: auto;}
-.visual-copy {display: flex;align-items: center;justify-content: flex-start;position: absolute;left: 50%;top: 0;margin-left: -732px;width: 1464px;height: 100%;padding: 0 32px;box-sizing: border-box;}
+.visual-copy {display: flex;align-items: center;justify-content: flex-start;position: absolute;left: 50%;top: 0;margin-left: -750px;width: 100%;max-width: 1500px;height: 100%;padding: 0 32px;box-sizing: border-box;}
 .visual-eyebrow {margin: 0 0 18px;color: #C5DBF7;font-size: 16px;font-weight: 500;letter-spacing: -0.2px;}
 .visual-heading {margin: 0 0 86px;color: #fff;font-family: 'Paperlogy', 'Pretendard', sans-serif;font-size: 70px;font-weight: 600;line-height: 80px;letter-spacing: -0.04em;}
 .visual-heading > span {display: block;color: #FFF4DF;}
@@ -138,7 +138,7 @@ body.menu-lock {overflow: hidden;}
 .location-link:hover, .location-link:focus-visible {background: #2a4474;}
  
 /* 퀵메뉴 */
-.quick-wrap {position: fixed;right: 36px;bottom: 40px;z-index: 15;}
+.quick-wrap {position: fixed;right: 36px;bottom: 40px;z-index: 101;}
 .visual-sns {display: flex;flex-direction: column;gap: 14px;margin: 0;padding: 0;list-style: none;}
 .visual-link {display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 4px;width: 116px;height: 116px;background: #0062a6;border-radius: 8px;box-shadow: 0px 3px 6px rgba(0,0,0,.29);color: #fff;font-size: 17px;font-weight: 500;letter-spacing: -0.04em;line-height: 1.15;text-align: center;text-decoration: none;white-space: nowrap;}
 .visual-icon {display: grid;place-items: center;flex: 0 0 auto;width: 50px;height: 50px;}
@@ -752,7 +752,7 @@ body.is-pop {overflow: hidden;}
   .partner-label {display: none;}
   .partner-inner {padding: 34px 60px;}
   .partner-list {gap: 16px;}
-  .partner-list li {flex: 1 1 0;display: block;}
+  .partner-list li {flex: 1 1 auto;display: block;}
   .partner-list img {width: auto;max-width: 100%;height: 32px;margin: 0 auto;}
  
   /* 오시는길 */
@@ -828,7 +828,8 @@ body.is-pop {overflow: hidden;}
   /* 인트로 */
   .tr-intro {height: 392px;padding-top: 93px;}
   .tr-intro-desc {max-width: 465px;font-size: 16px;line-height: 26px;}
-  .tr-intro-img {left: auto;right: 0;top: -93px;width: 768px;margin-left: 0;}
+  .tr-intro-img {top: -93px;width: max-content;height: 392px;margin-left: 0;transform: translateX(-50%);}
+  .tr-intro-img img {width: auto;height: 392px;}
 
   /* 증상 */
   .tr-symptom {padding: 112px 0 97px;}
@@ -1126,12 +1127,13 @@ body.is-pop {overflow: hidden;}
  
   /* 협력병원 */
   .partner-wrap {min-height: 140px;height: 100%;}
-  .partner-inner {display: block;padding: 36px 28px 44px;}
-  .partner-list {display: flex;flex-wrap: wrap;justify-content: center;align-items: center;column-gap: 30px; /* 로고 사이 가로 간격 */ max-width: 288px;margin: 0 auto;}
+  .partner-inner {display: block;padding: 36px 28px 44px;container-type: inline-size;}
+  .partner-list {display: flex;flex-wrap: wrap;justify-content: center;align-items: center;column-gap: 30px;column-gap: min(30px, 10.2cqw); /* 로고 사이 가로 간격 */ margin: 0 auto;}
   /* 2번째 로고 뒤에서 줄바꿈 */
   .partner-list::after {content: '';order: 1;width: 100%;height: 0; /* 1줄과 2줄 사이 세로 간격 */}
+  .partner-list li {flex: 0 0 auto;}
   .partner-list li:nth-child(n+3) {order: 2;}
-  .partner-list img {display: block;height: 30px; /* 로고 높이를 맞춰 크기 통일 */ width: auto;}
+  .partner-list img {display: block;height: 30px;height: min(30px, 10.2cqw); /* 로고 높이를 맞춰 크기 통일, 좁은 화면에서는 모두 같은 비율로 축소 */ width: auto;max-width: none;}
  
   /* 오시는길 */
   .location-wrap {padding: 36px 24px 50px;}
@@ -1194,7 +1196,8 @@ body.is-pop {overflow: hidden;}
   /* 인트로 */
   .tr-intro {height: 602px;padding-top: 56px;}
   .tr-intro-desc {max-width: none;margin-top: 11px;font-size: 14px;line-height: 24px;}
-  .tr-intro-img {left: 50%;right: auto;top: -56px;width: 393px;margin-left: -197px;}
+  .tr-intro-img {top: -56px;height: 602px;}
+  .tr-intro-img img {height: 602px;}
 
   /* 증상 */
   .tr-symptom {padding: 56px 0 71px;}

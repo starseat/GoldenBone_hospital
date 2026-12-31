@@ -476,7 +476,7 @@
                     </div>
                     <div class="ci-tel">
                       <a class="ci-num" href="tel:053-248-8899">053-248-8899</a>
-                      <a class="ci-reserve" href="#" target="_blank" title="새 창 열림"><img src="img/icon_naver.svg" alt="">네이버 예약</a>
+                      <a class="ci-reserve" href="https://m.booking.naver.com/booking/16/bizes/1731960" target="_blank" title="새 창 열림"><img src="img/icon_naver.svg" alt="">네이버 예약</a>
                     </div>
                   </div>
                 </div>

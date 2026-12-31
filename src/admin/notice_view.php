@@ -1,5 +1,6 @@
 <?php require __DIR__ . '/../common/login_check.php'; ?>
 <?php require __DIR__ . '/../common/notice_find.php'; ?>
+<?php require __DIR__ . '/../common/notice_nav.php'; ?>
 <?php $base = '../'; require __DIR__ . '/../inc/head.php'; ?>
 <?php
 if (!$notice) {
@@ -8,7 +9,7 @@ if (!$notice) {
 }
 ?>
 <?php require __DIR__ . '/../inc/admin_menu.php'; ?>
-    <link rel="stylesheet" href="../css/notice_view.css" />
+    <link rel="stylesheet" href="../css/notice_view.css?v=3" />
 
     <!-- 게시물 보기 -->
     <main class="mng-wrap">
@@ -17,9 +18,13 @@ if (!$notice) {
         <article>
 <?php require __DIR__ . '/../inc/notice_view_body.php'; ?>
         </article>
-        <div class="notice-view-buttons">
-          <a class="mng-edit" href="notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
-          <button class="mng-delete delete-open" type="button" data-seq="<?= (int) $notice['seq'] ?>">삭제하기</button>
+        <div class="nt-view-nav">
+          <?php notice_nav_link($notice_prev, 'notice_view.php', 'nt-view-prev', '이전 게시글'); ?>
+          <div class="notice-view-buttons">
+            <a class="mng-edit" href="notice_write.php?seq=<?= (int) $notice['seq'] ?>">수정하기</a>
+            <button class="mng-delete delete-open" type="button" data-seq="<?= (int) $notice['seq'] ?>">삭제하기</button>
+          </div>
+          <?php notice_nav_link($notice_next, 'notice_view.php', 'nt-view-next', '다음 게시글'); ?>
         </div>
       </section>
     </main>

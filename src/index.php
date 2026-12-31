@@ -171,15 +171,15 @@
             <div class="location-body">
               <a class="location-tel" href="tel:0532488899">053-248-8899</a>
               <div class="location-links">
-                <a class="location-link" href="#reserve">
+                <a class="location-link" href="https://m.booking.naver.com/booking/16/bizes/1731960" target="_blank">
                   <img src="img/icon_naver.svg" alt="">
                   네이버 예약
                 </a>
-                <a class="location-link" href="#instagram">
+                <a class="location-link" href="https://www.instagram.com/goldenbone_official/" target="_blank">
                   <img src="img/icon_instagram.svg" alt="">
                   인스타그램
                 </a>
-                <a class="location-link" href="#blog">
+                <a class="location-link" href="https://blog.naver.com/goldenbone_os" target="_blank">
                   <img src="img/icon_blog.svg" alt="">
                   네이버 블로그
                 </a>
